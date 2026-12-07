@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="100%" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04070c"/>
+      <stop offset="55%" stop-color="#071018"/>
+      <stop offset="100%" stop-color="#04080f"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00ff9c" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00ff9c" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00ff9c" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#00ff9c" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .mono { font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace; }
+      .rain { font-family: Consolas, monospace; font-size: 11px; fill: #00ff9c; opacity: 0.14; }
+      .r1 { animation: fall 7s linear infinite; }
+      .r2 { animation: fall 9.5s linear infinite; animation-delay: -3s; }
+      .r3 { animation: fall 8.2s linear infinite; animation-delay: -5s; }
+      .scanline { animation: sweep 5.5s ease-in-out infinite; }
+      .blink { animation: blink 1.1s steps(2, start) infinite; }
+      @keyframes fall { 0% { transform: translateY(-40px); } 100% { transform: translateY(60px); } }
+      @keyframes sweep { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(210px); } }
+      @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <!-- Outer frame -->
+  <rect x="1" y="1" width="998" height="258" rx="12" fill="url(#bg)" stroke="#162836" stroke-width="1.5"/>
+  <rect x="1" y="1" width="998" height="258" rx="12" fill="url(#grid)"/>
+
+  <!-- Subtle Matrix hex/binary columns -->
+  <g class="rain r1">
+    <text x="42" y="55">01 9A 7F</text><text x="42" y="75">FF 00 1C</text><text x="42" y="95">4E 6F 73</text><text x="42" y="115">0x7F 10</text><text x="42" y="135">A9 C0 11</text>
+    <text x="875" y="45">10 4A 0F</text><text x="875" y="65">7C E1 00</text><text x="875" y="85">0x00 41</text><text x="875" y="105">B4 99 2E</text><text x="875" y="125">01 11 01</text>
+  </g>
+  <g class="rain r2">
+    <text x="135" y="65">0xDE AD</text><text x="135" y="85">11 01 10</text><text x="135" y="105">C3 90 90</text><text x="135" y="125">55 48 89</text>
+    <text x="770" y="70">90 90 CC</text><text x="770" y="90">0x13 37</text><text x="770" y="110">01 00 11</text><text x="770" y="130">E8 FF 00</text>
+  </g>
+  <g class="rain r3">
+    <text x="920" y="150">01 10 01</text><text x="920" y="170">0x4B 4C</text><text x="920" y="190">7F 45 4C</text><text x="920" y="210">46 02 01</text>
+    <text x="28" y="175">7F 45 4C</text><text x="28" y="195">46 02 01</text><text x="28" y="215">00 00 00</text>
+  </g>
+
+  <!-- Animated CRT scanline -->
+  <rect class="scanline" x="2" y="34" width="996" height="18" fill="url(#scan)"/>
+
+  <!-- Terminal top bar -->
+  <path d="M 12 1 H 988 A 11 11 0 0 1 999 12 V 34 H 1 V 12 A 11 11 0 0 1 12 1 Z" fill="#0b131e"/>
+  <line x1="1" y1="34" x2="999" y2="34" stroke="#162836" stroke-width="1"/>
+  <circle cx="24" cy="18" r="5" fill="#ff2e63" opacity="0.85"/>
+  <circle cx="42" cy="18" r="5" fill="#eab308" opacity="0.85"/>
+  <circle cx="60" cy="18" r="5" fill="#00ff9c" opacity="0.85"/>
+  <text x="84" y="22" class="mono" font-size="12" fill="#64748b">root@kali: ~/ops — ssh fonsecr@github.com [TLS 1.3]</text>
+  <text x="976" y="22" text-anchor="end" class="mono" font-size="11" fill="#00ff9c" opacity="0.85">● ONLINE</text>
+
+  <!-- Corner tactical brackets -->
+  <path d="M 190 66 H 170 V 86" fill="none" stroke="#00ff9c" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M 810 66 H 830 V 86" fill="none" stroke="#00ff9c" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M 190 218 H 170 V 198" fill="none" stroke="#00ff9c" stroke-opacity="0.45" stroke-width="1.5"/>
+  <path d="M 810 218 H 830 V 198" fill="none" stroke="#00ff9c" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Main identity -->
+  <text x="500" y="94" text-anchor="middle" class="mono" font-size="12" letter-spacing="4" fill="#0ea5e9">
+    // SYSTEM ACCESS GRANTED
+  </text>
+
+  <text x="492" y="156" text-anchor="middle" class="mono" font-size="58" font-weight="700" letter-spacing="10" fill="#f8fafc" filter="url(#glow)">
+    FONSECR
+  </text>
+  <rect class="blink" x="676" y="114" width="14" height="44" fill="#00ff9c"/>
+
+  <text x="500" y="190" text-anchor="middle" class="mono" font-size="13.5" letter-spacing="2.2" fill="#00ff9c">
+    OFFENSIVE SECURITY  ·  CLOUD &amp; K8S  ·  AI SECURITY  ·  APPSEC
+  </text>
+
+  <text x="500" y="216" text-anchor="middle" class="mono" font-size="11.5" fill="#64748b">
+    "control is an illusion — visibility is the weapon."
+  </text>
+</svg>
