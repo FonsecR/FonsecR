@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg" alt="FonsecR — Offensive Security" width="100%" />
+  <img src="assets/header.svg?v=2" alt="FonsecR — Offensive Security" width="100%" />
 </p>
 
 <p align="center">
