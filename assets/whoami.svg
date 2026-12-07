@@ -8,30 +8,57 @@
       <stop offset="0%" stop-color="#00ff9c"/>
       <stop offset="100%" stop-color="#0ea5e9"/>
     </linearGradient>
+    <radialGradient id="radarBg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00ff9c" stop-opacity="0.12"/>
+      <stop offset="70%" stop-color="#07131e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#04080e" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ff9c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00ff9c" stop-opacity="0"/>
+    </linearGradient>
     <style>
       .m { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
       .k { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #00ff9c; }
       .v { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; fill: #e2e8f0; }
-      .d { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; fill: #64748b; }
+      .d { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; fill: #64748b; }
+      .spin { transform-origin: 146px 124px; animation: rot 4.5s linear infinite; }
+      .blip1 { animation: b 4.5s ease-in-out infinite; }
+      .blip2 { animation: b 4.5s ease-in-out infinite; animation-delay: -1.6s; }
+      .blip3 { animation: b 4.5s ease-in-out infinite; animation-delay: -3.1s; }
       .pulse { animation: p 2.4s ease-in-out infinite; }
+      @keyframes rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes b { 0%, 100% { opacity: 0.2; } 20% { opacity: 1; } 55% { opacity: 0.25; } }
       @keyframes p { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
     </style>
   </defs>
 
   <!-- Main container -->
   <rect x="1" y="1" width="998" height="293" rx="12" fill="url(#cardbg)" stroke="#162836" stroke-width="1.5"/>
-  <!-- Top accent bar aligned inside rounded corners -->
   <rect x="14" y="1" width="972" height="2.5" rx="1.25" fill="url(#accent)" opacity="0.85"/>
 
-  <!-- Left panel: Kali / Matrix Identity Emblem -->
+  <!-- Left panel: Animated Tactical Recon Radar -->
   <rect x="18" y="20" width="256" height="255" rx="9" fill="#05080e" stroke="#132230" stroke-width="1"/>
-  <text x="146" y="46" text-anchor="middle" class="d" letter-spacing="2">OPERATOR // NODE</text>
+  <text x="146" y="42" text-anchor="middle" class="d" letter-spacing="2.2">THREAT // RADAR</text>
 
-  <!-- Symmetric geometric shield + centered terminal glyph -->
-  <polygon points="146,66 196,95 196,153 146,182 96,153 96,95" fill="#07131e" stroke="#00ff9c" stroke-opacity="0.75" stroke-width="1.6"/>
-  <polygon points="146,76 188,100 188,148 146,172 104,148 104,100" fill="none" stroke="#0ea5e9" stroke-opacity="0.38" stroke-width="1"/>
-  <text x="146" y="120" text-anchor="middle" dominant-baseline="middle" class="m" font-size="24" font-weight="700" fill="#00ff9c">&gt;_</text>
-  <text x="146" y="144" text-anchor="middle" dominant-baseline="middle" class="m" font-size="9.5" letter-spacing="1.5" fill="#94a3b8">SEC // OPS</text>
+  <!-- Radar scope centered at (146, 124) -->
+  <circle cx="146" cy="124" r="64" fill="url(#radarBg)" stroke="#1b3447" stroke-width="1.4"/>
+  <circle cx="146" cy="124" r="44" fill="none" stroke="#00ff9c" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="146" cy="124" r="22" fill="none" stroke="#00ff9c" stroke-opacity="0.25" stroke-width="1"/>
+  <line x1="82" y1="124" x2="210" y2="124" stroke="#00ff9c" stroke-opacity="0.18" stroke-width="1"/>
+  <line x1="146" y1="60" x2="146" y2="188" stroke="#00ff9c" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- Rotating radar sweep sector -->
+  <g class="spin">
+    <path d="M 146 124 L 146 60 A 64 64 0 0 1 201 92 Z" fill="url(#sweepGrad)"/>
+    <line x1="146" y1="124" x2="146" y2="60" stroke="#00ff9c" stroke-width="1.8" stroke-opacity="0.9"/>
+  </g>
+
+  <!-- Target blips + center node -->
+  <circle class="blip1" cx="176" cy="96" r="3.2" fill="#ff2e63"/>
+  <circle class="blip2" cx="116" cy="142" r="3" fill="#00ff9c"/>
+  <circle class="blip3" cx="170" cy="150" r="2.8" fill="#0ea5e9"/>
+  <circle cx="146" cy="124" r="3.5" fill="#00ff9c"/>
 
   <!-- Operator telemetry pills -->
   <line x1="36" y1="202" x2="256" y2="202" stroke="#132230" stroke-width="1"/>
@@ -69,7 +96,7 @@
   <text x="314" y="238" class="k">EDUCATION</text>
   <text x="430" y="238" class="v">Defesa Cibernética <tspan fill="#00ff9c">[OK]</tspan>  ·  Ciência da Computação <tspan fill="#0ea5e9">[IN PROGRESS]</tspan></text>
 
-  <!-- Color palette bar (classic neofetch signature) -->
+  <!-- Color palette bar -->
   <rect x="314" y="254" width="26" height="8" rx="2" fill="#0f172a"/>
   <rect x="344" y="254" width="26" height="8" rx="2" fill="#ff2e63"/>
   <rect x="374" y="254" width="26" height="8" rx="2" fill="#00ff9c"/>
