@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/FonsecR">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=E63946&center=true&vCenter=true&width=620&lines=%24+whoami;Analista+de+Seguran%C3%A7a+da+Informa%C3%A7%C3%A3o;Pentest+%C2%B7+Red+Team+%C2%B7+AppSec+%C2%B7+API+Security;Web+%C2%B7+APIs+%C2%B7+Mobile+%C2%B7+Cloud+(AWS+%26+Azure);Hack+The+Box+todos+os+dias+%F0%9F%9F%A9" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=E63946&center=true&vCenter=true&width=620&lines=%24+whoami;Analista+de+Seguran%C3%A7a+da+Informa%C3%A7%C3%A3o;Pentest+%C2%B7+Red+Team+%C2%B7+AppSec+%C2%B7+API+Security;Web+%C2%B7+APIs+%C2%B7+Mobile+%C2%B7+Cloud+(AWS+%26+Azure)" />
   </a>
 </p>
 
@@ -13,7 +13,6 @@
   <a href="https://www.linkedin.com/in/renatofonseca1">
     <img src="https://img.shields.io/badge/LinkedIn-Renato%20Fonseca-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=FonsecR&style=for-the-badge&color=e63946&label=VISITAS" />
 </p>
 
 ---
@@ -57,28 +56,11 @@ formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação �
   <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
   <img src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Hack%20The%20Box-111927?style=for-the-badge&logo=hackthebox&logoColor=9FEF00" />
-</p>
-
-### `> ./stats.sh`
-
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=FonsecR&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&title_color=e63946&icon_color=9fef00&text_color=c9d1d9" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FonsecR&layout=compact&theme=radical&hide_border=true&bg_color=0d1117&title_color=e63946&text_color=c9d1d9" />
-</p>
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=FonsecR&theme=radical&hide_border=true&background=0d1117&ring=e63946&fire=9fef00&currStreakLabel=e63946" />
-</p>
-
-### `> tail -f contribuições.log`
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=FonsecR&bg_color=0d1117&color=c9d1d9&line=e63946&point=9fef00&area=true&area_color=3a0ca3&hide_border=true" />
 </p>
 
 ---
 
-> ⚠️ Todas as ferramentas deste perfil são para **testes autorizados, estudo e laboratórios** (HTB, CTFs, ambientes próprios). Sempre dentro do escopo e das regras de engajamento.
+> ⚠️ Todas as ferramentas deste perfil são para **testes autorizados, estudo e laboratórios próprios**. Sempre dentro do escopo e das regras de engajamento.
 
 <p align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:e63946,50:3a0ca3,100:0d1117&height=120&section=footer" />
