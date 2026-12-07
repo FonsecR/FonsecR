@@ -58,6 +58,12 @@ formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação �
   <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
 </p>
 
+### `> ls ~/projetos`
+
+| Projeto | Descrição |
+|---|---|
+| 📄 [**pentest-reporter**](https://github.com/FonsecR/pentest-reporter) | Transforma achados de pentest (YAML/JSON) em relatórios HTML profissionais, com CVSS, gráficos e evidências |
+
 ---
 
 > ⚠️ Todas as ferramentas deste perfil são para **testes autorizados, estudo e laboratórios próprios**. Sempre dentro do escopo e das regras de engajamento.
