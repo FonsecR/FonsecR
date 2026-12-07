@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 295" width="100%" height="295">
+  <defs>
+    <linearGradient id="cardbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060a10"/>
+      <stop offset="100%" stop-color="#09111b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00ff9c"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <style>
+      .m { font-family: "JetBrains Mono", "Fira Code", Consolas, monospace; }
+      .k { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #00ff9c; }
+      .v { font-family: "JetBrains Mono", Consolas, monospace; font-size: 12.5px; fill: #e2e8f0; }
+      .d { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; fill: #64748b; }
+      .pulse { animation: p 2.4s ease-in-out infinite; }
+      @keyframes p { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- Main container -->
+  <rect x="1" y="1" width="998" height="293" rx="12" fill="url(#cardbg)" stroke="#162836" stroke-width="1.5"/>
+  <!-- Top accent bar -->
+  <rect x="1" y="1" width="998" height="3" rx="2" fill="url(#accent)" opacity="0.8"/>
+
+  <!-- Left panel: Kali / Matrix Identity Emblem -->
+  <rect x="18" y="20" width="256" height="255" rx="9" fill="#05080e" stroke="#132230" stroke-width="1"/>
+  <text x="146" y="46" text-anchor="middle" class="d" letter-spacing="2">OPERATOR // NODE</text>
+
+  <!-- Minimal geometric shield + terminal glyph -->
+  <polygon points="146,66 206,90 206,144 146,184 86,144 86,90" fill="#07131e" stroke="#00ff9c" stroke-opacity="0.7" stroke-width="1.6"/>
+  <polygon points="146,76 196,96 196,140 146,173 96,140 96,96" fill="none" stroke="#0ea5e9" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="146" y="132" text-anchor="middle" class="m" font-size="24" font-weight="700" fill="#00ff9c">&gt;_</text>
+  <text x="146" y="154" text-anchor="middle" class="m" font-size="10.5" letter-spacing="2" fill="#94a3b8">FSOCIETY</text>
+
+  <!-- Operator telemetry pills -->
+  <line x1="36" y1="202" x2="256" y2="202" stroke="#132230" stroke-width="1"/>
+  <circle class="pulse" cx="46" cy="222" r="4" fill="#00ff9c"/>
+  <text x="58" y="226" class="m" font-size="11.5" fill="#cbd5e1">SHELL   : zsh / kali-rolling</text>
+  <circle cx="46" cy="244" r="4" fill="#0ea5e9"/>
+  <text x="58" y="248" class="m" font-size="11.5" fill="#cbd5e1">LANG    : Python · Bash · SQL</text>
+  <circle cx="46" cy="264" r="4" fill="#ff2e63"/>
+  <text x="58" y="268" class="m" font-size="11.5" fill="#cbd5e1">MODE    : Offensive &amp; CloudSec</text>
+
+  <!-- Right panel: Neofetch specs -->
+  <rect x="292" y="20" width="690" height="255" rx="9" fill="#05080e" stroke="#132230" stroke-width="1"/>
+  <text x="314" y="45" class="m" font-size="12" fill="#0ea5e9">root@kali</text>
+  <text x="380" y="45" class="m" font-size="12" fill="#64748b">:~# neofetch --operator fonsecr</text>
+  <line x1="312" y1="56" x2="962" y2="56" stroke="#132230" stroke-width="1"/>
+
+  <text x="314" y="82" class="k">OPERATOR</text>
+  <text x="430" y="82" class="v">Renato Fonseca  <tspan fill="#64748b">(FonsecR)</tspan></text>
+
+  <text x="314" y="108" class="k">ROLE</text>
+  <text x="430" y="108" class="v">Information Security Analyst · Offensive Security &amp; AppSec</text>
+
+  <text x="314" y="134" class="k">OFFENSIVE</text>
+  <text x="430" y="134" class="v">Pentest (Web · APIs · Mobile · Infra) · Red Team · OSINT</text>
+
+  <text x="314" y="160" class="k">CLOUD/K8S</text>
+  <text x="430" y="160" class="v">AWS · Azure · Kubernetes · Network Segmentation</text>
+
+  <text x="314" y="186" class="k">AI SEC</text>
+  <text x="430" y="186" class="v">OWASP Top 10 for LLMs · Runtime Guardrails · DLP</text>
+
+  <text x="314" y="212" class="k">STANDARDS</text>
+  <text x="430" y="212" class="v">OWASP Top 10 · API Top 10 · PCI DSS · ISO 27001</text>
+
+  <text x="314" y="238" class="k">EDUCATION</text>
+  <text x="430" y="238" class="v">Defesa Cibernética <tspan fill="#00ff9c">[OK]</tspan>  ·  Ciência da Computação <tspan fill="#0ea5e9">[IN PROGRESS]</tspan></text>
+
+  <!-- Color palette bar (classic neofetch signature) -->
+  <rect x="314" y="254" width="26" height="8" rx="2" fill="#0f172a"/>
+  <rect x="344" y="254" width="26" height="8" rx="2" fill="#ff2e63"/>
+  <rect x="374" y="254" width="26" height="8" rx="2" fill="#00ff9c"/>
+  <rect x="404" y="254" width="26" height="8" rx="2" fill="#eab308"/>
+  <rect x="434" y="254" width="26" height="8" rx="2" fill="#0ea5e9"/>
+  <rect x="464" y="254" width="26" height="8" rx="2" fill="#a855f7"/>
+  <rect x="494" y="254" width="26" height="8" rx="2" fill="#cbd5e1"/>
+</svg>
