@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://github.com/FonsecR">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=E63946&center=true&vCenter=true&width=620&lines=%24+whoami;Analista+de+Seguran%C3%A7a+da+Informa%C3%A7%C3%A3o;100%2B+pentests+%7C+50%2B+testes+de+segmenta%C3%A7%C3%A3o;Web+%C2%B7+APIs+%C2%B7+Mobile+%C2%B7+Cloud+(AWS+%26+Azure);Hack+The+Box+todos+os+dias+%F0%9F%9F%A9" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1000&color=E63946&center=true&vCenter=true&width=620&lines=%24+whoami;Analista+de+Seguran%C3%A7a+da+Informa%C3%A7%C3%A3o;Pentest+%C2%B7+Red+Team+%C2%B7+AppSec+%C2%B7+API+Security;Web+%C2%B7+APIs+%C2%B7+Mobile+%C2%B7+Cloud+(AWS+%26+Azure);Hack+The+Box+todos+os+dias+%F0%9F%9F%A9" />
   </a>
 </p>
 
@@ -24,10 +24,8 @@
 nome:      Renato Fonseca
 foco:      [Pentest, Red Team, AppSec, API Security]
 alvos:     [Redes, Aplicações Web, APIs, Mobile, Cloud (AWS & Azure)]
-números:   "+100 pentests | +50 testes de segmentação"
 padrões:   [OWASP Top 10, OWASP API Security Top 10, PCI DSS, ISO 27001]
 formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação ⏳]
-agora:     "Automatizando testes com Python e treinando no Hack The Box"
 ```
 
 ### `> ls ~/arsenal`
