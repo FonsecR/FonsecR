@@ -62,6 +62,7 @@ formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação �
 
 | Projeto | Descrição |
 |---|---|
+| ☁️ [**cloudguard-iam**](https://github.com/FonsecR/cloudguard-iam) | Auditor enterprise de escalonamento de privilégio e Blast Radius em AWS IAM (Live AWS/LocalStack + Offline JSON/Terraform, 19 vetores, Rich Attack Trees e SARIF 2.1.0) |
 | 📄 [**pentest-reporter**](https://github.com/FonsecR/pentest-reporter) | Gera relatórios HTML profissionais de pentest (YAML/JSON) com tema escuro e claro corporativo, 6 modelos prontos, matriz de segmentação, reteste e roadmap |
 | 🌐 [**web-audit**](https://github.com/FonsecR/web-audit) | Auditor tudo-em-um de postura Web & API (headers, TLS/SSL, cookies, CORS, stack e superfície) com nota A+–F e exportação direta para o `pentest-reporter` |
 
