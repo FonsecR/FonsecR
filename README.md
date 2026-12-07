@@ -62,7 +62,7 @@ formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação �
 
 | Projeto | Descrição |
 |---|---|
-| 📄 [**pentest-reporter**](https://github.com/FonsecR/pentest-reporter) | Transforma achados de pentest (YAML/JSON) em relatórios HTML profissionais, com CVSS, gráficos e evidências |
+| 📄 [**pentest-reporter**](https://github.com/FonsecR/pentest-reporter) | Gera relatórios HTML profissionais de pentest (YAML/JSON) com tema escuro e claro corporativo, 6 modelos prontos, matriz de segmentação, reteste e roadmap |
 
 ---
 
