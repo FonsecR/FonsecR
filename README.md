@@ -75,10 +75,7 @@ agora:     "Automatizando testes com Python e treinando no Hack The Box"
 ### `> tail -f contribuições.log`
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FonsecR/FonsecR/output/github-snake-dark.svg" />
-    <img alt="snake" src="https://raw.githubusercontent.com/FonsecR/FonsecR/output/github-snake.svg" />
-  </picture>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=FonsecR&bg_color=0d1117&color=c9d1d9&line=e63946&point=9fef00&area=true&area_color=3a0ca3&hide_border=true" />
 </p>
 
 ---
