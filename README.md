@@ -62,6 +62,7 @@ formação:  [Tecnólogo em Defesa Cibernética ✔, Ciência da Computação �
 
 | Projeto | Descrição |
 |---|---|
+| 🛡️ [**aegis-llm**](https://github.com/FonsecR/aegis-llm) | AI Security Gateway & Runtime Guardrail Proxy (OpenAI/Ollama drop-in, DLP com validação CPF/CNPJ e AWS Keys, Prompt Injection 2 camadas, Tool Guard, SSE e Dashboard SecOps) |
 | ☸️ [**kuberstrike**](https://github.com/FonsecR/kuberstrike) | Auditor de caminhos de ataque e movimentação lateral em Kubernetes (Live Cluster + Shift-Left YAML/GitOps, grafo NetworkX, HTML interativo, SARIF 2.1.0 e Patches YAML) |
 | ☁️ [**cloudguard-iam**](https://github.com/FonsecR/cloudguard-iam) | Auditor enterprise de escalonamento de privilégio e Blast Radius em AWS IAM (Live AWS/LocalStack + Offline JSON/Terraform, 19 vetores, Rich Attack Trees e SARIF 2.1.0) |
 | 📄 [**pentest-reporter**](https://github.com/FonsecR/pentest-reporter) | Gera relatórios HTML profissionais de pentest (YAML/JSON) com tema escuro e claro corporativo, 6 modelos prontos, matriz de segmentação, reteste e roadmap |
