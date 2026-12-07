@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/whoami.svg?v=3" alt="Operator Profile — Neofetch" width="100%" />
+  <img src="assets/whoami.svg?v=4" alt="Operator Profile — Neofetch" width="100%" />
 </p>
 
 <br>
