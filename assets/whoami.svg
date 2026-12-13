@@ -94,7 +94,7 @@
   <text x="430" y="212" class="v">OWASP Top 10 · API Top 10 · PCI DSS · ISO 27001</text>
 
   <text x="314" y="238" class="k">EDUCATION</text>
-  <text x="430" y="238" class="v">Defesa Cibernética <tspan fill="#00ff9c">[OK]</tspan>  ·  Ciência da Computação <tspan fill="#0ea5e9">[IN PROGRESS]</tspan></text>
+  <text x="430" y="238" class="v">Cyber Defense <tspan fill="#00ff9c">[OK]</tspan>  ·  Computer Science <tspan fill="#0ea5e9">[IN PROGRESS]</tspan></text>
 
   <!-- Color palette bar -->
   <rect x="314" y="254" width="26" height="8" rx="2" fill="#0f172a"/>

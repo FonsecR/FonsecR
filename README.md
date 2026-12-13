@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header.svg?v=2" alt="FonsecR — Offensive Security" width="100%" />
+  <img src="assets/header.svg?v=3" alt="FonsecR — Offensive Security" width="100%" />
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/whoami.svg?v=4" alt="Operator Profile — Neofetch" width="100%" />
+  <img src="assets/whoami.svg?v=5" alt="Operator Profile — Neofetch" width="100%" />
 </p>
 
 <br>
@@ -19,33 +19,38 @@
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://github.com/FonsecR/redteam-adversary-labs"><b>💀 RedTeam Adversary Labs</b></a>&nbsp;
+      <img src="https://img.shields.io/badge/Exploit_PoCs-ff2e63?style=flat-square&labelColor=05090f&color=0b131e" /><br>
+      <sub>Weaponized Python exploit PoCs, root-cause write-ups &amp; verified patches (JWT <code>kid</code> SQLi forgery, Cloud IMDSv1 decimal-IP SSRF bypass &amp; Indirect RAG Prompt Injection).</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/FonsecR/aegis-llm"><b>🛡️ AegisLLM</b></a>&nbsp;
       <img src="https://img.shields.io/badge/AI_Security-00ff9c?style=flat-square&labelColor=05090f&color=0b131e" /><br>
-      <sub>AI Security Gateway &amp; Runtime Guardrail Proxy (OpenAI/Ollama drop-in, DLP CPF/CNPJ/AWS Keys, Prompt Injection 2 camadas, Tool Guard, SSE e Dashboard SecOps).</sub>
+      <sub>Enterprise AI Security Gateway &amp; Runtime Guardrail Proxy (OpenAI/Ollama drop-in, Modulo-11 CPF/CNPJ &amp; AWS Key DLP, 2-layer Prompt Injection, Tool Guard, SSE &amp; SIEM Dashboard).</sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/FonsecR/kuberstrike"><b>☸️ KuberStrike</b></a>&nbsp;
       <img src="https://img.shields.io/badge/Kubernetes-0ea5e9?style=flat-square&labelColor=05090f&color=0b131e" /><br>
-      <sub>Auditor de caminhos de ataque e movimentação lateral em K8s (Live + GitOps YAML, grafo NetworkX, HTML interativo, SARIF 2.1.0 e Patches YAML).</sub>
+      <sub>Kubernetes Attack Path &amp; Lateral Movement Auditor (Live Cluster + Shift-Left GitOps YAML, NetworkX attack graph, interactive offline HTML, SARIF 2.1.0 &amp; remediation YAML patches).</sub>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/FonsecR/cloudguard-iam"><b>☁️ CloudGuard-IAM</b></a>&nbsp;
       <img src="https://img.shields.io/badge/AWS_IAM-ff9900?style=flat-square&labelColor=05090f&color=0b131e" /><br>
-      <sub>Auditor de escalonamento de privilégio e Blast Radius em AWS IAM (Live AWS/LocalStack + Offline JSON/Terraform, 19 vetores, Rich Attack Trees e SARIF 2.1.0).</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/FonsecR/web-audit"><b>🌐 web-audit</b></a>&nbsp;
-      <img src="https://img.shields.io/badge/Web_%26_API-00ff9c?style=flat-square&labelColor=05090f&color=0b131e" /><br>
-      <sub>Auditor tudo-em-um de postura Web &amp; API (headers, TLS/SSL, cookies, CORS, stack e superfície) com nota A+–F e exportação direta para o <code>pentest-reporter</code>.</sub>
+      <sub>AWS IAM Privilege Escalation &amp; Blast Radius Auditor (Live AWS/LocalStack + Offline GAAD JSON/Terraform Plan, 19 escalation vectors, Rich Attack Trees &amp; SARIF 2.1.0).</sub>
     </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
+      <a href="https://github.com/FonsecR/web-audit"><b>🌐 web-audit</b></a>&nbsp;
+      <img src="https://img.shields.io/badge/Web_%26_API-00ff9c?style=flat-square&labelColor=05090f&color=0b131e" /><br>
+      <sub>All-in-one Web &amp; API security posture auditor (HTTP headers, TLS/SSL, session cookies, CORS, stack fingerprinting &amp; surface) with <code>A+–F</code> grading and native <code>pentest-reporter</code> export.</sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://github.com/FonsecR/pentest-reporter"><b>📄 pentest-reporter</b></a>&nbsp;
-      <img src="https://img.shields.io/badge/v2.0.0-ff2e63?style=flat-square&labelColor=05090f&color=0b131e" /><br>
-      <sub>Motor central de relatórios HTML corporativos integrado a todo o toolkit — tema escuro e claro corporativo, 6 modelos prontos, matriz de segmentação, validação de reteste e roadmap priorizado.</sub>
+      <img src="https://img.shields.io/badge/v2.0.1-7b2cbf?style=flat-square&labelColor=05090f&color=0b131e" /><br>
+      <sub>Unified HTML pentest reporting engine wired across the entire toolkit — dark SecOps &amp; corporate light themes, 6 assessment presets, network segmentation matrix, retest KPIs &amp; roadmap.</sub>
     </td>
   </tr>
 </table>
