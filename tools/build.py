@@ -73,34 +73,96 @@ def wrap_text(text: str, max_chars: int) -> list[str]:
 
 
 def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
-    """Banner editorial escuro com a foto encapuzado na neve ao fundo + vitrine cartoon dos 6 projetos."""
+    """Banner editorial escuro com foto na neve + carrossel SMIL Cover-Flow (estilo record-rotate arkk200) em 60fps."""
     snow_uri = img_data_uri(TOOLS / "hero-bg.jpg", "image/jpeg")
 
-    # Faixa estilo arkk200 integrada na base esquerda do banner: 6 capas cartoon lado a lado
-    strip_defs = []
-    strip_els = []
-    sx = 48
-    sy = 266
-    size = 68
-    gap = 18
+    n = len(showcase_items)  # 6 projetos
+    # Cada símbolo reutilizável dos 6 ícones HD 384x384
+    symbols = []
     for idx, (icon_key, short_label, color) in enumerate(showcase_items):
         uri = img_data_uri(ICONS / f"{icon_key}.jpg", "image/jpeg")
-        cid = f"hc{idx}"
-        strip_defs.append(
-            f'    <clipPath id="{cid}"><rect x="{sx}" y="{sy}" width="{size}" height="{size}" rx="14"/></clipPath>'
+        symbols.append(
+            f'    <symbol id="cover-{idx}" viewBox="0 0 120 120">\n'
+            f'      <image href="{uri}" x="0" y="0" width="120" height="120" clip-path="url(#coverClip)" preserveAspectRatio="xMidYMid slice"/>\n'
+            f'      <rect x="1" y="1" width="118" height="118" rx="12" fill="none" stroke="{color}" stroke-opacity="0.55" stroke-width="1.6"/>\n'
+            f'    </symbol>'
         )
-        strip_els.append(
-            f'  <rect x="{sx - 1.5}" y="{sy - 1.5}" width="{size + 3}" height="{size + 3}" rx="15.5" fill="#0d1117" stroke="{color}" stroke-opacity="0.65" stroke-width="1.3"/>\n'
-            f'  <image href="{uri}" x="{sx}" y="{sy}" width="{size}" height="{size}" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>\n'
-            f'  <text x="{sx + size / 2:.1f}" y="{sy + size + 18}" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="600" fill="#cbd5e1">{escape(short_label)}</text>'
+
+    # Palco do carrossel Cover-Flow integrado na base do banner (largura 700px centrada em x=398, y=318)
+    # 12 slots de pista contínua (2 voltas de 6 itens) para loop 100% sem costura (dur=24s)
+    stage_x = 48
+    stage_w = 700
+    center_x = stage_x + stage_w / 2.0  # 398
+    center_y = 314.0
+    step_x = 128.0
+    dur = "24s"
+
+    # Keyframes de 0 a n (n+1 pontos: 0, 1/6, 2/6, ..., 1)
+    # Posição relativa de um item j no passo k: pos = (j - k)
+    # Quando pos == 0: centro (scale 1.08, y=center_y, shade=0.0, label opacity=1)
+    # Quando |pos| == 1: vizinho (scale 0.84, y=center_y+6, shade=0.38, label opacity=0.55)
+    # Quando |pos| == 2: borda (scale 0.68, y=center_y+12, shade=0.68, label opacity=0.0)
+    # Quando |pos| >= 3: fora do palco (scale 0.60, shade=0.88, label opacity=0.0)
+    key_times = ";".join(f"{k / n:.4f}" for k in range(n + 1))
+
+    carousel_items = []
+    for slot in range(-3, n + 4):
+        cover_idx = slot % n
+        _, label, color = showcase_items[cover_idx]
+
+        tx_vals = []
+        sc_vals = []
+        sh_vals = []
+        lb_vals = []
+        op_vals = []
+        for k in range(n + 1):
+            rel = slot - k
+            x = center_x + rel * step_x
+            if rel == 0:
+                y, sc, sh, lb, op = center_y - 4, 1.08, 0.00, 1.0, 1.0
+            elif abs(rel) == 1:
+                y, sc, sh, lb, op = center_y + 4, 0.84, 0.36, 0.55, 1.0
+            elif abs(rel) == 2:
+                y, sc, sh, lb, op = center_y + 10, 0.68, 0.64, 0.0, 0.92
+            elif abs(rel) == 3:
+                y, sc, sh, lb, op = center_y + 14, 0.60, 0.82, 0.0, 0.0
+            else:
+                y, sc, sh, lb, op = center_y + 14, 0.58, 0.90, 0.0, 0.0
+
+            tx_vals.append(f"{x:.1f} {y:.1f}")
+            sc_vals.append(f"{sc:.2f}")
+            sh_vals.append(f"{sh:.2f}")
+            lb_vals.append(f"{lb:.2f}")
+            op_vals.append(f"{op:.2f}")
+
+        carousel_items.append(
+            f'    <g transform="translate({tx_vals[0]})" opacity="{op_vals[0]}" filter="url(#coverShadow)">\n'
+            f'      <animateTransform attributeName="transform" type="translate" values="{";".join(tx_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
+            f'      <animate attributeName="opacity" values="{";".join(op_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
+            f'      <g transform="scale({sc_vals[0]})">\n'
+            f'        <animateTransform attributeName="transform" type="scale" values="{";".join(sc_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
+            f'        <use href="#cover-{cover_idx}" x="-50" y="-50" width="100" height="100"/>\n'
+            f'        <rect x="-50" y="-50" width="100" height="100" rx="10" fill="#080a0f" opacity="{sh_vals[0]}">\n'
+            f'          <animate attributeName="opacity" values="{";".join(sh_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
+            f'        </rect>\n'
+            f'        <text x="0" y="68" text-anchor="middle" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{color}" opacity="{lb_vals[0]}">{escape(label)}\n'
+            f'          <animate attributeName="opacity" values="{";".join(lb_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
+            f'        </text>\n'
+            f'      </g>\n'
+            f'    </g>'
         )
-        sx += size + gap
 
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 386" width="1200" height="386" role="img" aria-label="Renato Fonseca - Seguranca Ofensiva, Pentest, AppSec e Cloud Security">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 426" width="1200" height="426" role="img" aria-label="Renato Fonseca - Seguranca Ofensiva, Pentest, AppSec e Cloud Security">
   <defs>
     <clipPath id="heroFrame">
-      <rect x="0.5" y="0.5" width="1199" height="385" rx="18"/>
+      <rect x="0.5" y="0.5" width="1199" height="425" rx="18"/>
+    </clipPath>
+    <clipPath id="coverClip" clipPathUnits="objectBoundingBox">
+      <rect width="1" height="1" rx="0.10"/>
+    </clipPath>
+    <clipPath id="carouselStage">
+      <rect x="{stage_x}" y="242" width="{stage_w}" height="172" rx="12"/>
     </clipPath>
     <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b0e14"/>
@@ -109,65 +171,85 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
     </linearGradient>
     <linearGradient id="photoFadeX" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0b0e14" stop-opacity="1"/>
-      <stop offset="46%" stop-color="#0b0e14" stop-opacity="0.96"/>
-      <stop offset="68%" stop-color="#0b0e14" stop-opacity="0.48"/>
-      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.18"/>
+      <stop offset="48%" stop-color="#0b0e14" stop-opacity="0.96"/>
+      <stop offset="70%" stop-color="#0b0e14" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.16"/>
     </linearGradient>
     <linearGradient id="photoFadeY" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.35"/>
-      <stop offset="55%" stop-color="#0b0e14" stop-opacity="0.05"/>
+      <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#0b0e14" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.92"/>
     </linearGradient>
+    <linearGradient id="stageSideFade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0e14" stop-opacity="1"/>
+      <stop offset="14%" stop-color="#0b0e14" stop-opacity="0.68"/>
+      <stop offset="30%" stop-color="#0b0e14" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#0b0e14" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#0b0e14" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="1"/>
+    </linearGradient>
+    <radialGradient id="stageSpotlight" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+      <stop offset="50%" stop-color="{ACCENT}" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="crimsonAccent" cx="84%" cy="18%" r="48%">
-      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.22"/>
       <stop offset="60%" stop-color="{ACCENT}" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
     </radialGradient>
     <pattern id="fineGrid" width="38" height="38" patternUnits="userSpaceOnUse">
       <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#ffffff" stroke-opacity="0.028" stroke-width="1"/>
     </pattern>
-{chr(10).join(strip_defs)}
+    <filter id="coverShadow" x="-30%" y="-30%" width="160%" height="175%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.72"/>
+    </filter>
+{chr(10).join(symbols)}
   </defs>
 
   <g clip-path="url(#heroFrame)">
-    <rect x="0" y="0" width="1200" height="386" fill="url(#baseBg)"/>
+    <rect x="0" y="0" width="1200" height="426" fill="url(#baseBg)"/>
 
     <!-- Foto do usuário encapuzado na neve integrada no fundo direito -->
-    <image href="{snow_uri}" x="520" y="0" width="680" height="386" preserveAspectRatio="xMidYMid slice" opacity="0.72"/>
+    <image href="{snow_uri}" x="520" y="0" width="680" height="426" preserveAspectRatio="xMidYMid slice" opacity="0.74"/>
 
-    <!-- Degradês editoriais para fundir a foto com o fundo escuro e manter legibilidade 100% -->
-    <rect x="0" y="0" width="1200" height="386" fill="url(#photoFadeX)"/>
-    <rect x="0" y="0" width="1200" height="386" fill="url(#photoFadeY)"/>
-    <rect x="0" y="0" width="1200" height="386" fill="url(#fineGrid)"/>
-    <rect x="0" y="0" width="1200" height="386" fill="url(#crimsonAccent)"/>
+    <!-- Degradês editoriais -->
+    <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeX)"/>
+    <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeY)"/>
+    <rect x="0" y="0" width="1200" height="426" fill="url(#fineGrid)"/>
+    <rect x="0" y="0" width="1200" height="426" fill="url(#crimsonAccent)"/>
 
     <!-- Barra superior -->
-    <circle cx="54" cy="44" r="4.5" fill="{EMERALD}"/>
-    <text x="70" y="48.5" font-family="{MONO}" font-size="12.5" font-weight="700" fill="#e2e8f0" letter-spacing="1.2">RENATO FONSECA  ·  @FONSECR</text>
+    <circle cx="54" cy="42" r="4.5" fill="{EMERALD}"/>
+    <text x="70" y="46.5" font-family="{MONO}" font-size="12.5" font-weight="700" fill="#e2e8f0" letter-spacing="1.2">RENATO FONSECA  ·  @FONSECR</text>
 
-    <rect x="928" y="28" width="224" height="30" rx="15" fill="#171018" fill-opacity="0.88" stroke="#571d32" stroke-width="1"/>
-    <circle cx="946" cy="43" r="3.5" fill="{ACCENT}"/>
-    <text x="958" y="47.5" font-family="{MONO}" font-size="11.2" font-weight="700" fill="#fda4af" letter-spacing="0.7">SÃO PAULO · OFFENSIVE SEC</text>
+    <rect x="928" y="26" width="224" height="30" rx="15" fill="#171018" fill-opacity="0.88" stroke="#571d32" stroke-width="1"/>
+    <circle cx="946" cy="41" r="3.5" fill="{ACCENT}"/>
+    <text x="958" y="45.5" font-family="{MONO}" font-size="11.2" font-weight="700" fill="#fda4af" letter-spacing="0.7">SÃO PAULO · OFFENSIVE SEC</text>
 
     <!-- Headline principal -->
-    <text x="48" y="114" font-family="{SANS}" font-size="40" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">Segurança Ofensiva, AppSec</text>
-    <text x="48" y="160" font-family="{SANS}" font-size="40" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">e Auditoria em <tspan fill="{ACCENT_SOFT}">Cloud &amp; IA.</tspan></text>
+    <text x="48" y="108" font-family="{SANS}" font-size="39" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">Segurança Ofensiva, AppSec</text>
+    <text x="48" y="152" font-family="{SANS}" font-size="39" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">e Auditoria em <tspan fill="{ACCENT_SOFT}">Cloud &amp; IA.</tspan></text>
 
     <!-- Subtítulo -->
-    <text x="48" y="196" font-family="{SANS}" font-size="15.5" font-weight="400" fill="#cbd5e1">Pentest em Web, APIs, AWS e Kubernetes — construindo ferramentas em Python</text>
-    <text x="48" y="218" font-family="{SANS}" font-size="15.5" font-weight="400" fill="#94a3b8">que conectam exploração técnica, causa-raiz e relatórios prontos para entrega.</text>
+    <text x="48" y="186" font-family="{SANS}" font-size="15.2" font-weight="400" fill="#cbd5e1">Pentest em Web, APIs, AWS e Kubernetes — construindo ferramentas em Python</text>
+    <text x="48" y="208" font-family="{SANS}" font-size="15.2" font-weight="400" fill="#94a3b8">que conectam exploração técnica, causa-raiz e relatórios prontos para entrega.</text>
 
-    <!-- Label da vitrine integrada (pegada arkk200) -->
-    <text x="48" y="252" font-family="{MONO}" font-size="10.8" font-weight="700" fill="#64748b" letter-spacing="1.4">TOOLKIT EM DESTAQUE // 6 PROJETOS EM PYTHON</text>
+    <!-- Label do carrossel -->
+    <text x="48" y="236" font-family="{MONO}" font-size="10.8" font-weight="700" fill="#64748b" letter-spacing="1.4">TOOLKIT EM ROTAÇÃO // 6 PROJETOS EM PYTHON</text>
 
-    <!-- Faixa dos 6 ícones cartoon -->
-{chr(10).join(strip_els)}
+    <!-- Palco Cover-Flow animado (estilo arkk200 record-rotate) -->
+    <g clip-path="url(#carouselStage)">
+      <rect x="{stage_x}" y="242" width="{stage_w}" height="172" fill="url(#stageSpotlight)"/>
+{chr(10).join(carousel_items)}
+      <rect x="{stage_x}" y="242" width="{stage_w}" height="172" fill="url(#stageSideFade)"/>
+    </g>
 
-    <!-- Tag sutil no canto inferior direito sobre a foto -->
-    <text x="1152" y="352" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="600" fill="#cbd5e1" opacity="0.85">DEFESA CIBERNÉTICA · CIÊNCIA DA COMPUTAÇÃO</text>
+    <!-- Rodapé direito sobre a foto -->
+    <text x="1152" y="394" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="600" fill="#cbd5e1" opacity="0.85">DEFESA CIBERNÉTICA · CIÊNCIA DA COMPUTAÇÃO</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="385" rx="18" fill="none" stroke="#263042" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="425" rx="18" fill="none" stroke="#263042" stroke-width="1"/>
 </svg>
 """
     write_svg("hero.svg", svg)
