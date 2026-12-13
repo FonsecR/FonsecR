@@ -1,30 +1,44 @@
-### Renato Fonseca (`FonsecR`)
+<a href="https://www.linkedin.com/in/renatofonseca1"><img src="assets/hero.svg" width="100%" alt="Renato Fonseca — Segurança Ofensiva, AppSec e Auditoria em Cloud e IA"></a>
 
-Analista de Segurança da Informação com foco em **Pentest**, **AppSec**, **Cloud Security** e **AI Security**.  
-Formado em **Defesa Cibernética** e graduando em **Ciência da Computação** (São Paulo, Brasil).
+<p align="center">
+  <a href="https://www.linkedin.com/in/renatofonseca1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-linkedin.svg"><img src="assets/light/l-linkedin.svg" height="36" alt="LinkedIn"></picture></a>
+  <a href="https://github.com/FonsecR?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-repos.svg"><img src="assets/light/l-repos.svg" height="36" alt="Repositórios"></picture></a>
+  <a href="https://github.com/FonsecR/redteam-adversary-labs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-pocs.svg"><img src="assets/light/l-pocs.svg" height="36" alt="PoCs e Labs"></picture></a>
+  <a href="https://github.com/FonsecR/pentest-reporter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/l-reporter.svg"><img src="assets/light/l-reporter.svg" height="36" alt="Pentest Reporter"></picture></a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/renatofonseca1)
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/now.svg"><img src="assets/light/now.svg" width="100%" alt="Agora: expandindo laboratórios práticos de exploração em Web/API, AWS IAM, Kubernetes e LLMs"></picture>
+<br><br>
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s01.svg"><img src="assets/light/s01.svg" width="100%" alt="01 — Projetos e Ferramentas"></picture>
 
-### Projetos
+<p align="center">
+  <a href="https://github.com/FonsecR/redteam-adversary-labs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-redteam.svg"><img src="assets/light/p-redteam.svg" width="32%" alt="redteam-adversary-labs"></picture></a>
+  <a href="https://github.com/FonsecR/aegis-llm"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-aegis.svg"><img src="assets/light/p-aegis.svg" width="32%" alt="aegis-llm"></picture></a>
+  <a href="https://github.com/FonsecR/kuberstrike"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-kuberstrike.svg"><img src="assets/light/p-kuberstrike.svg" width="32%" alt="kuberstrike"></picture></a>
+</p>
 
-Ferramentas e laboratórios que desenvolvo em Python para automatizar etapas de pentest, auditoria de cloud/containers e entrega de relatórios técnicos.
+<p align="center">
+  <a href="https://github.com/FonsecR/cloudguard-iam"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-cloudguard.svg"><img src="assets/light/p-cloudguard.svg" width="32%" alt="cloudguard-iam"></picture></a>
+  <a href="https://github.com/FonsecR/web-audit"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-webaudit.svg"><img src="assets/light/p-webaudit.svg" width="32%" alt="web-audit"></picture></a>
+  <a href="https://github.com/FonsecR/pentest-reporter"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/p-reporter.svg"><img src="assets/light/p-reporter.svg" width="32%" alt="pentest-reporter"></picture></a>
+</p>
+<br>
 
-| Repositório | Foco | Descrição |
-| :--- | :--- | :--- |
-| **[pentest-reporter](https://github.com/FonsecR/pentest-reporter)** | Relatórios | Motor em Python que transforma achados em YAML/JSON em relatórios HTML autocontidos (tema claro/escuro, reteste, matriz de segmentação e roadmap). |
-| **[web-audit](https://github.com/FonsecR/web-audit)** | Web & API | Auditor não-invasivo de postura HTTP/TLS (headers, cookies, CORS, stack e superfície pública) com exportação direta para o `pentest-reporter`. |
-| **[cloudguard-iam](https://github.com/FonsecR/cloudguard-iam)** | AWS IAM | Auditor de escalação de privilégio e *blast radius* em AWS IAM (conta live/LocalStack, snapshot JSON e plano do Terraform) com saída SARIF. |
-| **[kuberstrike](https://github.com/FonsecR/kuberstrike)** | Kubernetes | Mapeamento de caminhos de ataque e movimentação lateral em clusters K8s (live ou manifestos GitOps) com grafo interativo e patches YAML. |
-| **[aegis-llm](https://github.com/FonsecR/aegis-llm)** | AI Security | Proxy reverso para APIs OpenAI/Ollama com DLP (CPF/CNPJ, chaves AWS, JWT), detecção de prompt injection e bloqueio de `tool_calls`. |
-| **[redteam-adversary-labs](https://github.com/FonsecR/redteam-adversary-labs)** | Exploit & PoC | Laboratórios locais com código vulnerável, PoCs de exploração (JWT `kid` SQLi, bypass de SSRF para IMDSv1, Indirect Prompt Injection) e correção validada. |
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s02.svg"><img src="assets/light/s02.svg" width="100%" alt="02 — Áreas de Atuação"></picture>
 
----
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/f-pentest.svg"><img src="assets/light/f-pentest.svg" width="32%" alt="Pentest e AppSec"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/f-cloud.svg"><img src="assets/light/f-cloud.svg" width="32%" alt="Cloud e Containers"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/f-ai.svg"><img src="assets/light/f-ai.svg" width="32%" alt="AI Security e Automação"></picture>
+</p>
+<br>
 
-### Áreas de atuação & Stack
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s03.svg"><img src="assets/light/s03.svg" width="100%" alt="03 — Stack e Metodologias"></picture>
 
-- **Ofensiva & AppSec:** Pentest Web, APIs, Mobile e Infraestrutura · OWASP Top 10 / API Top 10 · Burp Suite · OWASP ZAP · Nmap · Metasploit · OSINT
-- **Cloud & Containers:** AWS (IAM, EC2, segmentação) · Azure · Kubernetes · Docker · Terraform
-- **Desenvolvimento & Automação:** Python · Bash · SQL · YAML/JSON · SARIF · Pytest
-- **Normas & Auditoria:** PCI DSS · ISO 27001 · LGPD
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/stack.svg"><img src="assets/light/stack.svg" width="100%" alt="Stack técnica em Cybersegurança"></picture>
+<br><br>
+
+<a href="https://www.linkedin.com/in/renatofonseca1"><img src="assets/cta.svg" width="100%" alt="Vamos conversar sobre Pentest, AppSec ou Cloud Security no LinkedIn"></a>
+
+<!-- Gráficos SVG gerados via tools/build.py (suporte nativo a dark e light mode). -->
