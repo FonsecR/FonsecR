@@ -1,15 +1,18 @@
-"""Gera os componentes gráficos SVG (tema dark editorial) do perfil GitHub FonsecR.
+"""Gera os componentes gráficos SVG (tema dark editorial + foto no banner + ícones cartoon) do perfil FonsecR.
 
 Execução: python tools/build.py
 """
 
 from __future__ import annotations
 
+import base64
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+TOOLS = ROOT / "tools"
+ICONS = TOOLS / "icons"
 OUT = ROOT / "assets"
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
@@ -22,7 +25,6 @@ BLUE = "#38bdf8"         # Cloud / K8s
 AMBER = "#f59e0b"        # AWS
 VIOLET = "#a78bfa"       # Reporting
 
-# Paleta calibrada para harmonizar com o Dark Mode nativo do GitHub (#0d1117)
 DARK = {
     "bg": "#0d1117",
     "card": "#121721",
@@ -39,11 +41,15 @@ DARK = {
 }
 
 
+def img_data_uri(path: Path, mime: str = "image/jpeg") -> str:
+    b64 = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{b64}"
+
+
 def write_svg(rel_path: str, content: str) -> Path:
     dest = OUT / rel_path
     dest.parent.mkdir(parents=True, exist_ok=True)
     xml_text = content.strip() + "\n"
-    # Valida sintaxe XML estrita antes de salvar (impede qualquer SVG quebrado no GitHub)
     ET.fromstring(xml_text)
     dest.write_text(xml_text, encoding="utf-8")
     return dest
@@ -66,56 +72,102 @@ def wrap_text(text: str, max_chars: int) -> list[str]:
     return lines
 
 
-def build_hero() -> None:
+def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
+    """Banner editorial escuro com a foto encapuzado na neve ao fundo + vitrine cartoon dos 6 projetos."""
+    snow_uri = img_data_uri(TOOLS / "hero-bg.jpg", "image/jpeg")
+
+    # Faixa estilo arkk200 integrada na base esquerda do banner: 6 capas cartoon lado a lado
+    strip_defs = []
+    strip_els = []
+    sx = 48
+    sy = 266
+    size = 68
+    gap = 18
+    for idx, (icon_key, short_label, color) in enumerate(showcase_items):
+        uri = img_data_uri(ICONS / f"{icon_key}.jpg", "image/jpeg")
+        cid = f"hc{idx}"
+        strip_defs.append(
+            f'    <clipPath id="{cid}"><rect x="{sx}" y="{sy}" width="{size}" height="{size}" rx="14"/></clipPath>'
+        )
+        strip_els.append(
+            f'  <rect x="{sx - 1.5}" y="{sy - 1.5}" width="{size + 3}" height="{size + 3}" rx="15.5" fill="#0d1117" stroke="{color}" stroke-opacity="0.65" stroke-width="1.3"/>\n'
+            f'  <image href="{uri}" x="{sx}" y="{sy}" width="{size}" height="{size}" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>\n'
+            f'  <text x="{sx + size / 2:.1f}" y="{sy + size + 18}" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="600" fill="#cbd5e1">{escape(short_label)}</text>'
+        )
+        sx += size + gap
+
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 318" width="1200" height="318" role="img" aria-label="Renato Fonseca - Seguranca Ofensiva, Pentest, AppSec e Cloud Security">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 386" width="1200" height="386" role="img" aria-label="Renato Fonseca - Seguranca Ofensiva, Pentest, AppSec e Cloud Security">
   <defs>
-    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="60%" stop-color="#121722"/>
-      <stop offset="100%" stop-color="#1a121b"/>
+    <clipPath id="heroFrame">
+      <rect x="0.5" y="0.5" width="1199" height="385" rx="18"/>
+    </clipPath>
+    <linearGradient id="baseBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="60%" stop-color="#101520"/>
+      <stop offset="100%" stop-color="#14111a"/>
     </linearGradient>
-    <radialGradient id="crimsonGlow" cx="90%" cy="16%" r="50%">
-      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="{ACCENT}" stop-opacity="0.04"/>
+    <linearGradient id="photoFadeX" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0e14" stop-opacity="1"/>
+      <stop offset="46%" stop-color="#0b0e14" stop-opacity="0.96"/>
+      <stop offset="68%" stop-color="#0b0e14" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="photoFadeY" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.35"/>
+      <stop offset="55%" stop-color="#0b0e14" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.92"/>
+    </linearGradient>
+    <radialGradient id="crimsonAccent" cx="84%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="{ACCENT}" stop-opacity="0.24"/>
+      <stop offset="60%" stop-color="{ACCENT}" stop-opacity="0.05"/>
       <stop offset="100%" stop-color="{ACCENT}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="fineGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    <pattern id="fineGrid" width="38" height="38" patternUnits="userSpaceOnUse">
+      <path d="M 38 0 L 0 0 0 38" fill="none" stroke="#ffffff" stroke-opacity="0.028" stroke-width="1"/>
     </pattern>
+{chr(10).join(strip_defs)}
   </defs>
 
-  <rect x="0.5" y="0.5" width="1199" height="317" rx="16" fill="url(#heroBg)" stroke="#242c3c" stroke-width="1"/>
-  <rect x="1" y="1" width="1198" height="316" rx="16" fill="url(#fineGrid)"/>
-  <rect x="1" y="1" width="1198" height="316" rx="16" fill="url(#crimsonGlow)"/>
+  <g clip-path="url(#heroFrame)">
+    <rect x="0" y="0" width="1200" height="386" fill="url(#baseBg)"/>
 
-  <!-- Barra superior -->
-  <circle cx="52" cy="48" r="4.5" fill="{EMERALD}"/>
-  <text x="68" y="52.5" font-family="{MONO}" font-size="12.5" font-weight="600" fill="#cbd5e1" letter-spacing="1.2">RENATO FONSECA  ·  @FONSECR</text>
+    <!-- Foto do usuário encapuzado na neve integrada no fundo direito -->
+    <image href="{snow_uri}" x="520" y="0" width="680" height="386" preserveAspectRatio="xMidYMid slice" opacity="0.72"/>
 
-  <rect x="920" y="32" width="232" height="30" rx="15" fill="#1d121a" stroke="#571d32" stroke-width="1"/>
-  <circle cx="938" cy="47" r="3.5" fill="{ACCENT}"/>
-  <text x="950" y="51.5" font-family="{MONO}" font-size="11.5" font-weight="600" fill="#fda4af" letter-spacing="0.7">SÃO PAULO · OFFENSIVE SEC</text>
+    <!-- Degradês editoriais para fundir a foto com o fundo escuro e manter legibilidade 100% -->
+    <rect x="0" y="0" width="1200" height="386" fill="url(#photoFadeX)"/>
+    <rect x="0" y="0" width="1200" height="386" fill="url(#photoFadeY)"/>
+    <rect x="0" y="0" width="1200" height="386" fill="url(#fineGrid)"/>
+    <rect x="0" y="0" width="1200" height="386" fill="url(#crimsonAccent)"/>
 
-  <!-- Headline -->
-  <text x="48" y="130" font-family="{SANS}" font-size="43" font-weight="800" fill="#f8fafc" letter-spacing="-1.1">Segurança Ofensiva, AppSec</text>
-  <text x="48" y="180" font-family="{SANS}" font-size="43" font-weight="800" fill="#f8fafc" letter-spacing="-1.1">e Auditoria em <tspan fill="{ACCENT_SOFT}">Cloud &amp; IA.</tspan></text>
+    <!-- Barra superior -->
+    <circle cx="54" cy="44" r="4.5" fill="{EMERALD}"/>
+    <text x="70" y="48.5" font-family="{MONO}" font-size="12.5" font-weight="700" fill="#e2e8f0" letter-spacing="1.2">RENATO FONSECA  ·  @FONSECR</text>
 
-  <!-- Subtítulo -->
-  <text x="48" y="218" font-family="{SANS}" font-size="16.5" font-weight="400" fill="#94a3b8">Pentest em Web, APIs, AWS e Kubernetes — construindo ferramentas em Python que conectam</text>
-  <text x="48" y="242" font-family="{SANS}" font-size="16.5" font-weight="400" fill="#94a3b8">exploração técnica, análise de causa-raiz e relatórios executivos prontos para entrega.</text>
+    <rect x="928" y="28" width="224" height="30" rx="15" fill="#171018" fill-opacity="0.88" stroke="#571d32" stroke-width="1"/>
+    <circle cx="946" cy="43" r="3.5" fill="{ACCENT}"/>
+    <text x="958" y="47.5" font-family="{MONO}" font-size="11.2" font-weight="700" fill="#fda4af" letter-spacing="0.7">SÃO PAULO · OFFENSIVE SEC</text>
 
-  <!-- Rodapé técnico -->
-  <line x1="48" y1="266" x2="1152" y2="266" stroke="#242c3c" stroke-width="1"/>
+    <!-- Headline principal -->
+    <text x="48" y="114" font-family="{SANS}" font-size="40" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">Segurança Ofensiva, AppSec</text>
+    <text x="48" y="160" font-family="{SANS}" font-size="40" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">e Auditoria em <tspan fill="{ACCENT_SOFT}">Cloud &amp; IA.</tspan></text>
 
-  <text x="48" y="295" font-family="{MONO}" font-size="11.5" font-weight="600" fill="#64748b">FORMAÇÃO</text>
-  <text x="130" y="295" font-family="{SANS}" font-size="13.5" font-weight="600" fill="#e2e8f0">Defesa Cibernética + Ciência da Computação</text>
+    <!-- Subtítulo -->
+    <text x="48" y="196" font-family="{SANS}" font-size="15.5" font-weight="400" fill="#cbd5e1">Pentest em Web, APIs, AWS e Kubernetes — construindo ferramentas em Python</text>
+    <text x="48" y="218" font-family="{SANS}" font-size="15.5" font-weight="400" fill="#94a3b8">que conectam exploração técnica, causa-raiz e relatórios prontos para entrega.</text>
 
-  <text x="505" y="295" font-family="{MONO}" font-size="11.5" font-weight="600" fill="#64748b">FOCO</text>
-  <text x="554" y="295" font-family="{SANS}" font-size="13.5" font-weight="600" fill="#e2e8f0">Pentest · Red Team · Cloud/K8s · LLM Sec</text>
+    <!-- Label da vitrine integrada (pegada arkk200) -->
+    <text x="48" y="252" font-family="{MONO}" font-size="10.8" font-weight="700" fill="#64748b" letter-spacing="1.4">TOOLKIT EM DESTAQUE // 6 PROJETOS EM PYTHON</text>
 
-  <text x="935" y="295" font-family="{MONO}" font-size="11.5" font-weight="600" fill="#64748b">TOOLKIT</text>
-  <text x="1006" y="295" font-family="{SANS}" font-size="13.5" font-weight="600" fill="#f8fafc">6 projetos em Python</text>
+    <!-- Faixa dos 6 ícones cartoon -->
+{chr(10).join(strip_els)}
+
+    <!-- Tag sutil no canto inferior direito sobre a foto -->
+    <text x="1152" y="352" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="600" fill="#cbd5e1" opacity="0.85">DEFESA CIBERNÉTICA · CIÊNCIA DA COMPUTAÇÃO</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="385" rx="18" fill="none" stroke="#263042" stroke-width="1"/>
 </svg>
 """
     write_svg("hero.svg", svg)
@@ -171,6 +223,7 @@ def build_section_header(t: dict, fname: str, num: str, title: str, subtitle: st
 def build_project_card(
     t: dict,
     fname: str,
+    icon_key: str,
     tag: str,
     tag_color: str,
     title: str,
@@ -178,9 +231,11 @@ def build_project_card(
     chips: list[str],
     meta: str,
 ) -> None:
+    """Card editorial 388x228 com ícone cartoon embutido em squircle 64x64."""
+    icon_uri = img_data_uri(ICONS / f"{icon_key}.jpg", "image/jpeg")
     lines = wrap_text(desc, 41)[:3]
     desc_svg = "\n".join(
-        f'  <text x="24" y="{104 + i * 20}" font-family="{SANS}" font-size="13.2" font-weight="400" fill="{t["muted"]}">{escape(line)}</text>'
+        f'  <text x="24" y="{118 + i * 20}" font-family="{SANS}" font-size="13.2" font-weight="400" fill="{t["muted"]}">{escape(line)}</text>'
         for i, line in enumerate(lines)
     )
 
@@ -189,22 +244,31 @@ def build_project_card(
     for ch in chips[:3]:
         cw = max(60, len(ch) * 8.2 + 22)
         chip_parts.append(
-            f'  <rect x="{cx:.0f}" y="166" width="{cw:.0f}" height="24" rx="6" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
-            f'\n  <text x="{cx + cw / 2:.1f}" y="182" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="600" fill="{t["chip_text"]}">{escape(ch)}</text>'
+            f'  <rect x="{cx:.0f}" y="182" width="{cw:.0f}" height="24" rx="6" fill="{t["chip_bg"]}" stroke="{t["chip_border"]}" stroke-width="1"/>'
+            f'\n  <text x="{cx + cw / 2:.1f}" y="198" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="600" fill="{t["chip_text"]}">{escape(ch)}</text>'
         )
         cx += cw + 8
     chips_svg = "\n".join(chip_parts)
 
     svg = f"""
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 212" width="388" height="212" role="img" aria-label="{escape(title)}">
-  <rect x="0.5" y="0.5" width="387" height="211" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 228" width="388" height="228" role="img" aria-label="{escape(title)}">
+  <defs>
+    <clipPath id="icClip"><rect x="24" y="22" width="64" height="64" rx="14"/></clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="387" height="227" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <rect x="1" y="1" width="386" height="3.5" rx="2" fill="{tag_color}" opacity="0.9"/>
 
-  <circle cx="28" cy="30" r="3.5" fill="{tag_color}"/>
-  <text x="40" y="34" font-family="{MONO}" font-size="11" font-weight="700" fill="{tag_color}" letter-spacing="0.8">{escape(tag)}</text>
-  <text x="364" y="34" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="500" fill="{t['subtle']}">{escape(meta)}</text>
+  <!-- Ícone cartoon em squircle -->
+  <rect x="23" y="21" width="66" height="66" rx="15" fill="#0d1117" stroke="{tag_color}" stroke-opacity="0.55" stroke-width="1.2"/>
+  <image href="{icon_uri}" x="24" y="22" width="64" height="64" clip-path="url(#icClip)" preserveAspectRatio="xMidYMid slice"/>
 
-  <text x="24" y="72" font-family="{SANS}" font-size="20.5" font-weight="800" fill="{t['text']}" letter-spacing="-0.4">{escape(title)}</text>
+  <!-- Cabeçalho ao lado do ícone -->
+  <circle cx="106" cy="36" r="3.2" fill="{tag_color}"/>
+  <text x="116" y="40" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{tag_color}" letter-spacing="0.8">{escape(tag)}</text>
+  <text x="364" y="40" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="500" fill="{t['subtle']}">{escape(meta)}</text>
+
+  <text x="102" y="70" font-family="{SANS}" font-size="19.5" font-weight="800" fill="{t['text']}" letter-spacing="-0.4">{escape(title)}</text>
 
 {desc_svg}
 
@@ -293,7 +357,15 @@ def build_cta() -> None:
 
 
 def main() -> None:
-    build_hero()
+    showcase = [
+        ("redteam", "redteam", ACCENT_SOFT),
+        ("aegis", "aegis-llm", EMERALD),
+        ("kuberstrike", "kuberstrike", BLUE),
+        ("cloudguard", "cloudguard", AMBER),
+        ("webaudit", "web-audit", EMERALD),
+        ("reporter", "reporter", VIOLET),
+    ]
+    build_hero(showcase)
     build_cta()
     build_link_pills(DARK)
     build_now_bar(DARK)
@@ -302,22 +374,22 @@ def main() -> None:
     build_section_header(DARK, "s03.svg", "03", "Stack & Metodologias", "Ferramentas e frameworks utilizados no dia a dia")
 
     projects = [
-        ("p-redteam.svg", "EXPLOIT & POC", ACCENT_SOFT, "redteam-adversary-labs",
+        ("p-redteam.svg", "redteam", "EXPLOIT & POC", ACCENT_SOFT, "redteam-adversary-labs",
          "Labs offline com alvos vulneráveis, exploits Python (JWT kid SQLi, SSRF IMDSv1, RAG) e patch validado.",
          ["Python", "PoCs", "OWASP"], "v1.0.0"),
-        ("p-aegis.svg", "AI SECURITY", EMERALD, "aegis-llm",
+        ("p-aegis.svg", "aegis", "AI SECURITY", EMERALD, "aegis-llm",
          "Proxy reverso para OpenAI/Ollama com DLP (CPF/CNPJ, AWS Keys, JWT), Prompt Injection e Tool Guard.",
          ["FastAPI", "DLP", "LLM Sec"], "v1.0.1"),
-        ("p-kuberstrike.svg", "KUBERNETES", BLUE, "kuberstrike",
+        ("p-kuberstrike.svg", "kuberstrike", "KUBERNETES", BLUE, "kuberstrike",
          "Mapeamento de caminhos de ataque e movimentação lateral em K8s (live ou GitOps) com grafo HTML e SARIF.",
          ["NetworkX", "RBAC", "SARIF"], "v1.0.1"),
-        ("p-cloudguard.svg", "AWS IAM", AMBER, "cloudguard-iam",
+        ("p-cloudguard.svg", "cloudguard", "AWS IAM", AMBER, "cloudguard-iam",
          "Auditor de escalação de privilégio (19 vetores) e blast radius em AWS IAM via conta live ou Terraform.",
          ["boto3", "IAM", "Terraform"], "v1.0.1"),
-        ("p-webaudit.svg", "WEB & API", EMERALD, "web-audit",
+        ("p-webaudit.svg", "webaudit", "WEB & API", EMERALD, "web-audit",
          "Auditor não-invasivo de postura HTTP/TLS (headers, cookies, CORS, stack e superfície) com nota A+ a F.",
          ["HTTP/TLS", "CORS", "CLI"], "v1.0.1"),
-        ("p-reporter.svg", "REPORTING", VIOLET, "pentest-reporter",
+        ("p-reporter.svg", "reporter", "REPORTING", VIOLET, "pentest-reporter",
          "Motor de relatórios HTML autocontidos (dark/light) com reteste, matriz de segmentação e roadmap.",
          ["Jinja2", "YAML", "CVSS"], "v2.0.1"),
     ]
@@ -337,7 +409,7 @@ def main() -> None:
         build_focus_card(DARK, *f)
     build_stack_card(DARK)
 
-    print("Todos os SVGs dark foram gerados e validados em XML estrito!")
+    print("Banner com foto na neve + 6 ícones cartoon gerados e validados com sucesso!")
 
 
 if __name__ == "__main__":
