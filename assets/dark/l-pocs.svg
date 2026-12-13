@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 38" width="148" height="38" role="img" aria-label="PoCs &amp; Labs">
-  <rect x="0.5" y="0.5" width="147" height="37" rx="19" fill="#121721" stroke="#242c3c" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 38" width="142" height="38" role="img" aria-label="Web Audit">
+  <rect x="0.5" y="0.5" width="141" height="37" rx="19" fill="#121721" stroke="#242c3c" stroke-width="1"/>
   <g transform="translate(15, 11)" fill="#e11d48">
     <path d="M8 2l5.5 3v6L8 14l-5.5-3V5L8 2zm0 2.3L4.5 6.2v3.6L8 11.7l3.5-1.9V6.2L8 4.3z"/>
   </g>
-  <text x="40" y="23.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">PoCs &amp; Labs</text>
+  <text x="40" y="23.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Web Audit</text>
 </svg>

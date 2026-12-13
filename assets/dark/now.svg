@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="Status atual">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 54" width="1200" height="54" role="img" aria-label="Foco atual">
   <rect x="0.5" y="0.5" width="1199" height="53" rx="12" fill="#121721" stroke="#242c3c" stroke-width="1"/>
   <rect x="16" y="14" width="68" height="26" rx="13" fill="#21121a" stroke="#571d32" stroke-width="1"/>
   <circle cx="30" cy="27" r="3.5" fill="#e11d48"/>
-  <text x="41" y="31" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#fb7185">AGORA</text>
+  <text x="41" y="31" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#fb7185">FOCO</text>
   <text x="100" y="31.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#f1f5f9">
-    Desenvolvendo labs práticos de exploração em <tspan font-weight="700">Web/API, AWS IAM, K8s e LLMs</tspan> · Tudo integrado ao <tspan font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="13" fill="#fb7185">pentest-reporter</tspan>.
+    Atuação em <tspan font-weight="700">Pentest Black-Box (Web, API &amp; Redes), Code Review</tspan> e validação de postura/segmentação em <tspan font-weight="700">AWS &amp; Azure (PCI DSS / ISO 27001)</tspan>.
   </text>
 </svg>

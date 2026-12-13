@@ -8,8 +8,8 @@
   </defs>
   <rect x="0.5" y="0.5" width="1199" height="127" rx="16" fill="url(#ctaBg)" stroke="#242c3c" stroke-width="1"/>
   <text x="44" y="46" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fb7185" letter-spacing="1.4">CONTATO // NETWORKING</text>
-  <text x="44" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Vamos conversar sobre Pentest, AppSec ou Cloud Security.</text>
-  <text x="44" y="105" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Aberto a conexões técnicas, projetos de segurança ofensiva e troca de ideias com a comunidade.</text>
+  <text x="44" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="23.5" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Vamos conversar sobre Pentest, Segurança Ofensiva ou Conformidade.</text>
+  <text x="44" y="105" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Experiência prática em Pentest Black-Box, testes de segmentação (AWS/Azure) e auditorias PCI DSS &amp; ISO 27001.</text>
 
   <rect x="920" y="40" width="236" height="48" rx="10" fill="#e11d48"/>
   <text x="1038" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Conectar no LinkedIn  →</text>

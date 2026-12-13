@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 228" width="388" height="228" role="img" aria-label="pentest-reporter">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 212" width="588" height="212" role="img" aria-label="pentest-reporter">
   <defs>
     <clipPath id="clip-cardIcon">
       <rect x="2" y="2" width="116" height="116" rx="20"/>
@@ -9,26 +9,26 @@
     </symbol>
   </defs>
 
-  <rect x="0.5" y="0.5" width="387" height="227" rx="14" fill="#121721" stroke="#242c3c" stroke-width="1"/>
-  <rect x="1" y="1" width="386" height="3.5" rx="2" fill="#a78bfa" opacity="0.9"/>
+  <rect x="0.5" y="0.5" width="587" height="211" rx="14" fill="#121721" stroke="#242c3c" stroke-width="1"/>
+  <rect x="1" y="1" width="586" height="3.5" rx="2" fill="#a78bfa" opacity="0.9"/>
 
-  <!-- Ícone vetorial puro -->
-  <use href="#cardIcon" x="24" y="22" width="64" height="64"/>
+  <use href="#cardIcon" x="26" y="22" width="64" height="64"/>
 
-  <circle cx="106" cy="36" r="3.2" fill="#a78bfa"/>
-  <text x="116" y="40" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="700" fill="#a78bfa" letter-spacing="0.8">REPORTING</text>
-  <text x="364" y="40" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="500" fill="#64748b">v2.0.1</text>
+  <circle cx="108" cy="36" r="3.2" fill="#a78bfa"/>
+  <text x="118" y="40" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="700" fill="#a78bfa" letter-spacing="0.8">DOCUMENTAÇÃO &amp; RETESTE</text>
+  <text x="562" y="40" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.8" font-weight="500" fill="#64748b">Apoio a Auditoria</text>
 
-  <text x="102" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#f1f5f9" letter-spacing="-0.4">pentest-reporter</text>
+  <text x="104" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" fill="#f1f5f9" letter-spacing="-0.4">pentest-reporter</text>
 
-  <text x="24" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">Motor de relatórios HTML autocontidos</text>
-  <text x="24" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">(dark/light) com reteste, matriz de</text>
-  <text x="24" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">segmentação e roadmap.</text>
+  <text x="26" y="118" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#94a3b8">Gerador de relatórios HTML padronizados de pentest a partir de</text>
+  <text x="26" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.6" font-weight="400" fill="#94a3b8">YAML/JSON, com severidade CVSS, matriz de segmentação e reteste.</text>
 
-  <rect x="24" y="182" width="71" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
-  <text x="59.6" y="198" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">Jinja2</text>
-  <rect x="103" y="182" width="60" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
-  <text x="133.2" y="198" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">YAML</text>
-  <rect x="171" y="182" width="60" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
-  <text x="201.2" y="198" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">CVSS</text>
+  <rect x="26" y="168" width="106" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="79.0" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">Relatórios</text>
+  <rect x="140" y="168" width="64" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="172.0" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">CVSS</text>
+  <rect x="212" y="168" width="114" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="269.1" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">Segmentação</text>
+  <rect x="334" y="168" width="64" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="366.2" y="184" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">HTML</text>
 </svg>
