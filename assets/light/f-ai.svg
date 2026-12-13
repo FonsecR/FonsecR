@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 146" width="388" height="146" role="img" aria-label="LLM Security &amp; Ferramentas">
-  <rect x="0.5" y="0.5" width="387" height="145" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="24" y="32" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#10b981" letter-spacing="1.2">03 / AI & AUTOMAÇÃO</text>
-  <text x="24" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a" letter-spacing="-0.3">LLM Security &amp; Ferramentas</text>
-  <text x="24" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">Guardrails contra Prompt Injection e</text>
-  <text x="24" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">vazamento de dados, além de scripts Python</text>
-  <text x="24" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#475569">para acelerar recon e relatórios.</text>
-</svg>

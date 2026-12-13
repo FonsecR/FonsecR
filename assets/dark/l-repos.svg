@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 142 36" width="142" height="36" role="img" aria-label="Repositórios">
-  <rect x="0.5" y="0.5" width="141" height="35" rx="18" fill="#11131a" stroke="#222634" stroke-width="1"/>
-  <g transform="translate(14, 10)" fill="#e11d48">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 156 38" width="156" height="38" role="img" aria-label="Repositórios">
+  <rect x="0.5" y="0.5" width="155" height="37" rx="19" fill="#121721" stroke="#242c3c" stroke-width="1"/>
+  <g transform="translate(15, 11)" fill="#e11d48">
     <path d="M3 3h10v10H3V3zm2 2v6h6V5H5z"/>
   </g>
-  <text x="38" y="22.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f3f4f6">Repositórios</text>
+  <text x="40" y="23.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f1f5f9">Repositórios</text>
 </svg>

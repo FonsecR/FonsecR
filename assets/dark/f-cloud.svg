@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 146" width="388" height="146" role="img" aria-label="AWS, Azure &amp; Kubernetes">
-  <rect x="0.5" y="0.5" width="387" height="145" rx="14" fill="#11131a" stroke="#222634" stroke-width="1"/>
-  <text x="24" y="32" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="1.2">02 / CLOUD & CONTAINERS</text>
-  <text x="24" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#f3f4f6" letter-spacing="-0.3">AWS, Azure &amp; Kubernetes</text>
-  <text x="24" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#94a3b8">Auditoria de IAM, escalação de privilégio,</text>
-  <text x="24" y="101" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#94a3b8">segmentação de rede, escape de containers e</text>
-  <text x="24" y="120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#94a3b8">revisão Shift-Left em IaC.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 152" width="388" height="152" role="img" aria-label="AWS, Azure &amp; Kubernetes">
+  <rect x="0.5" y="0.5" width="387" height="151" rx="14" fill="#121721" stroke="#242c3c" stroke-width="1"/>
+  <text x="24" y="34" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8" letter-spacing="1.1">02 / CLOUD &amp; CONTAINERS</text>
+  <text x="24" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#f1f5f9" letter-spacing="-0.3">AWS, Azure &amp; Kubernetes</text>
+  <text x="24" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">Auditoria de IAM, escalação de</text>
+  <text x="24" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">privilégio, segmentação de rede, escape</text>
+  <text x="24" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">de containers e revisão em IaC.</text>
 </svg>

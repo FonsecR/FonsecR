@@ -1,25 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 210" width="388" height="210" role="img" aria-label="aegis-llm: Proxy reverso para OpenAI/Ollama com DLP (CPF/CNPJ, AWS Keys, JWT), detecção de Prompt Injection e Tool Guard.">
-  <rect x="0.5" y="0.5" width="387" height="209" rx="14" fill="#11131a" stroke="#222634" stroke-width="1"/>
-  <rect x="0.5" y="0.5" width="387" height="3.5" rx="2" fill="#10b981" opacity="0.85"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 212" width="388" height="212" role="img" aria-label="aegis-llm">
+  <rect x="0.5" y="0.5" width="387" height="211" rx="14" fill="#121721" stroke="#242c3c" stroke-width="1"/>
+  <rect x="1" y="1" width="386" height="3.5" rx="2" fill="#10b981" opacity="0.9"/>
 
-  <!-- Category tag + meta -->
   <circle cx="28" cy="30" r="3.5" fill="#10b981"/>
   <text x="40" y="34" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700" fill="#10b981" letter-spacing="0.8">AI SECURITY</text>
   <text x="364" y="34" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="500" fill="#64748b">v1.0.1</text>
 
-  <!-- Title -->
-  <text x="24" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="800" fill="#f3f4f6" letter-spacing="-0.4">aegis-llm</text>
+  <text x="24" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="20.5" font-weight="800" fill="#f1f5f9" letter-spacing="-0.4">aegis-llm</text>
 
-  <!-- Description -->
-  <text x="24" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#94a3b8">Proxy reverso para OpenAI/Ollama com DLP</text>
-  <text x="24" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#94a3b8">(CPF/CNPJ, AWS Keys, JWT), detecção de</text>
-  <text x="24" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#94a3b8">Prompt Injection e Tool Guard.</text>
+  <text x="24" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">Proxy reverso para OpenAI/Ollama com DLP</text>
+  <text x="24" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">(CPF/CNPJ, AWS Keys, JWT), Prompt</text>
+  <text x="24" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="400" fill="#94a3b8">Injection e Tool Guard.</text>
 
-  <!-- Chips -->
-  <rect x="24" y="164" width="75" height="24" rx="6" fill="#181b25" stroke="#262b3b" stroke-width="1"/>
-  <text x="61.6" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">FastAPI</text>
-  <rect x="107.19999999999999" y="164" width="56" height="24" rx="6" fill="#181b25" stroke="#262b3b" stroke-width="1"/>
-  <text x="135.2" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">DLP</text>
-  <rect x="171.2" y="164" width="75" height="24" rx="6" fill="#181b25" stroke="#262b3b" stroke-width="1"/>
-  <text x="208.8" y="180" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">LLM Sec</text>
+  <rect x="24" y="166" width="79" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="63.7" y="182" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">FastAPI</text>
+  <rect x="111" y="166" width="60" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="141.4" y="182" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">DLP</text>
+  <rect x="179" y="166" width="79" height="24" rx="6" fill="#181f2c" stroke="#283244" stroke-width="1"/>
+  <text x="219.1" y="182" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11" font-weight="600" fill="#cbd5e1">LLM Sec</text>
 </svg>

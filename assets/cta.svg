@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128" role="img" aria-label="Vamos conversar sobre Segurança Ofensiva e AppSec no LinkedIn">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 128" width="1200" height="128" role="img" aria-label="Contato no LinkedIn">
   <defs>
     <linearGradient id="ctaBg" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0b0c10"/>
-      <stop offset="70%" stop-color="#12141c"/>
-      <stop offset="100%" stop-color="#1b1118"/>
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="68%" stop-color="#121722"/>
+      <stop offset="100%" stop-color="#1d121a"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="1199" height="127" rx="16" fill="url(#ctaBg)" stroke="#232736" stroke-width="1"/>
-  <text x="44" y="48" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fb7185" letter-spacing="1.4">CONTATO // NETWORKING</text>
-  <text x="44" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Vamos conversar sobre Pentest, AppSec ou Cloud Security.</text>
-  <text x="44" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Aberto a conexões técnicas, projetos de segurança ofensiva e troca de ideias com a comunidade.</text>
+  <rect x="0.5" y="0.5" width="1199" height="127" rx="16" fill="url(#ctaBg)" stroke="#242c3c" stroke-width="1"/>
+  <text x="44" y="46" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fb7185" letter-spacing="1.4">CONTATO // NETWORKING</text>
+  <text x="44" y="81" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="800" fill="#f8fafc" letter-spacing="-0.5">Vamos conversar sobre Pentest, AppSec ou Cloud Security.</text>
+  <text x="44" y="105" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Aberto a conexões técnicas, projetos de segurança ofensiva e troca de ideias com a comunidade.</text>
 
-  <rect x="932" y="40" width="224" height="48" rx="10" fill="#e11d48"/>
-  <text x="1044" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Conectar no LinkedIn  →</text>
+  <rect x="920" y="40" width="236" height="48" rx="10" fill="#e11d48"/>
+  <text x="1038" y="69" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#ffffff">Conectar no LinkedIn  →</text>
 </svg>
