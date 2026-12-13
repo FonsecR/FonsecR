@@ -1,28 +1,72 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
-      <stop offset="0%" stop-color="#0d1119"/>
-      <stop offset="100%" stop-color="#05070a"/>
+    <radialGradient id="bg" cx="50%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#111622"/>
+      <stop offset="65%" stop-color="#07090e"/>
+      <stop offset="100%" stop-color="#030407"/>
     </radialGradient>
-    <pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse">
-      <line x1="0" y1="0" x2="4" y2="0" stroke="#ffffff" stroke-opacity="0.032" stroke-width="1"/>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
     </pattern>
-    <!-- Monograma ЯF: R espelhado bem legível (bojo mais largo + perna diagonal marcada) encostado no F -->
-    <g id="monogram">
-      <!-- Я (R espelhado) -->
-      <path d="M 248 134 H 164 C 126 134 106 156 106 196 C 106 232 124 254 156 260 L 104 378 H 152 L 200 264 H 210 V 378 H 248 Z M 210 172 V 226 H 168 C 152 226 144 216 144 199 C 144 182 152 172 168 172 Z" fill-rule="evenodd"/>
-      <!-- F -->
-      <path d="M 268 134 H 396 V 172 H 308 V 232 H 374 V 270 H 308 V 378 H 268 Z"/>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#000000" stroke-opacity="0.32" stroke-width="1.5"/>
+    </pattern>
+
+    <!-- Monograma ЯF chanfrado 45° (pegada agressiva/hacker, leitura clara de R invertido + F) -->
+    <g id="glyph">
+      <!-- Я chanfrado com bojo bem definido e perna diagonal afiada -->
+      <path d="M 248 130 H 146 L 106 170 V 224 L 142 260 H 158 L 100 382 H 150 L 200 264 H 208 V 382 H 248 Z M 208 170 V 224 H 156 L 146 214 V 180 L 156 170 Z" fill-rule="evenodd"/>
+      <!-- F chanfrado cortante -->
+      <path d="M 266 130 H 406 L 386 170 H 308 V 228 H 378 L 362 268 H 308 V 382 H 266 Z"/>
     </g>
+
+    <!-- Fatias de glitch de sinal real (sem partir o logo ao meio, apenas 2 micro-deslocamentos táticos) -->
+    <clipPath id="sliceA"><rect x="0" y="182" width="512" height="14"/></clipPath>
+    <clipPath id="sliceB"><rect x="0" y="302" width="512" height="11"/></clipPath>
+    <clipPath id="sliceMain">
+      <path d="M0,0 H512 V182 H0 Z M0,196 H512 V302 H0 Z M0,313 H512 V512 H0 Z"/>
+    </clipPath>
   </defs>
 
-  <rect width="1024" height="1024" fill="url(#bg)"/>
-  <rect width="1024" height="1024" fill="url(#scan)"/>
+  <!-- Fundo dark tático -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#grid)"/>
 
-  <!-- Aberração cromática glitch (ciano esquerda + carmesim direita) -->
-  <use href="#monogram" x="-6" y="-2" fill="#38bdf8" opacity="0.72"/>
-  <use href="#monogram" x="6" y="2" fill="#e11d48" opacity="0.78"/>
-  <!-- Monograma principal branco nítido -->
-  <use href="#monogram" x="0" y="0" fill="#f8fafc"/>
+  <!-- Anel HUD muito sutil para casar com o recorte circular do GitHub -->
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#1e2738" stroke-width="1.5" stroke-dasharray="14 8 3 8" opacity="0.7"/>
+  <!-- Cantos de terminal discretos -->
+  <path d="M 74 118 V 82 H 110" fill="none" stroke="#e11d48" stroke-width="3" opacity="0.7"/>
+  <path d="M 438 118 V 82 H 402" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.45"/>
+  <path d="M 74 394 V 430 H 110" fill="none" stroke="#38bdf8" stroke-width="3" opacity="0.45"/>
+  <path d="M 438 394 V 430 H 402" fill="none" stroke="#e11d48" stroke-width="3" opacity="0.7"/>
+
+  <!-- Artefatos sutis de sinal/glitch no fundo -->
+  <rect x="82" y="186" width="54" height="3" fill="#38bdf8" opacity="0.55"/>
+  <rect x="378" y="306" width="66" height="3" fill="#e11d48" opacity="0.65"/>
+  <rect x="390" y="152" width="28" height="2.5" fill="#e11d48" opacity="0.45"/>
+  <rect x="94" y="344" width="34" height="2.5" fill="#38bdf8" opacity="0.4"/>
+
+  <!-- Corpo principal com aberração cromática RGB -->
+  <g clip-path="url(#sliceMain)">
+    <use href="#glyph" x="-6" y="-2" fill="#38bdf8" opacity="0.72"/>
+    <use href="#glyph" x="6" y="2" fill="#e11d48" opacity="0.80"/>
+    <use href="#glyph" x="0" y="0" fill="#f8fafc"/>
+  </g>
+
+  <!-- Fatia Glitch A (deslocada para a direita com rastro ciano/carmesim) -->
+  <g clip-path="url(#sliceA)">
+    <use href="#glyph" x="14" y="0" fill="#38bdf8" opacity="0.85"/>
+    <use href="#glyph" x="2" y="0" fill="#e11d48" opacity="0.85"/>
+    <use href="#glyph" x="8" y="0" fill="#f8fafc"/>
+  </g>
+
+  <!-- Fatia Glitch B (deslocada para a esquerda) -->
+  <g clip-path="url(#sliceB)">
+    <use href="#glyph" x="-15" y="0" fill="#e11d48" opacity="0.88"/>
+    <use href="#glyph" x="-3" y="0" fill="#38bdf8" opacity="0.85"/>
+    <use href="#glyph" x="-9" y="0" fill="#f8fafc"/>
+  </g>
+
+  <!-- Scanlines CRT sutis por cima de tudo -->
+  <rect width="512" height="512" fill="url(#scan)"/>
 </svg>
-
