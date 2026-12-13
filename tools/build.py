@@ -1,4 +1,4 @@
-"""Gera os componentes gráficos SVG (tema dark editorial + foto no banner + ícones cartoon) do perfil FonsecR.
+"""Gera os componentes gráficos SVG (tema dark editorial + foto no banner + ícones vetoriais puros) do perfil FonsecR.
 
 Execução: python tools/build.py
 """
@@ -12,7 +12,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOOLS = ROOT / "tools"
-ICONS = TOOLS / "icons"
 OUT = ROOT / "assets"
 
 SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
@@ -20,10 +19,10 @@ MONO = "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, m
 
 ACCENT = "#e11d48"       # Red Team crimson editorial
 ACCENT_SOFT = "#fb7185"
-EMERALD = "#10b981"      # SecOps / status
-BLUE = "#38bdf8"         # Cloud / K8s
-AMBER = "#f59e0b"        # AWS
-VIOLET = "#a78bfa"       # Reporting
+EMERALD = "#10b981"      # SecOps / AI / Web
+BLUE = "#38bdf8"         # Kubernetes
+AMBER = "#f59e0b"        # AWS IAM
+VIOLET = "#a78bfa"       # Pentest Reporter
 
 DARK = {
     "bg": "#0d1117",
@@ -72,58 +71,116 @@ def wrap_text(text: str, max_chars: int) -> list[str]:
     return lines
 
 
-def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
-    """Banner editorial escuro com foto na neve + carrossel SMIL Cover-Flow (estilo record-rotate arkk200) em 60fps."""
+def vector_icon_symbol(icon_key: str, color: str, bg_dark: str, sym_id: str) -> str:
+    """Desenha um ícone vetorial puro 120x120 estilo Linear/Vercel/Raycast perfeitamente casado com a paleta."""
+    gid = f"g-{sym_id}"
+
+    if icon_key == "redteam":
+        # Retículo tático + chave/exploit geométrica carmesim
+        glyph = f"""
+      <circle cx="60" cy="60" r="30" fill="none" stroke="{color}" stroke-width="2.4" stroke-opacity="0.35" stroke-dasharray="6 5"/>
+      <line x1="60" y1="20" x2="60" y2="33" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="60" y1="87" x2="60" y2="100" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="20" y1="60" x2="33" y2="60" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="87" y1="60" x2="100" y2="60" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M44 48 L56 60 L44 72" fill="none" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="62" y1="72" x2="78" y2="72" stroke="{color}" stroke-width="4.2" stroke-linecap="round"/>
+      <circle cx="76" cy="48" r="4" fill="{color}"/>"""
+    elif icon_key == "aegis":
+        # Escudo minimalista duplo + núcleo de inspeção LLM esmeralda
+        glyph = f"""
+      <path d="M60 22 L90 34 V58 C90 77 77 91 60 98 C43 91 30 77 30 58 V34 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/>
+      <path d="M60 32 L80 40 V57 C80 70 71 80 60 86 C49 80 40 70 40 57 V40 Z" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-opacity="0.85" stroke-linejoin="round"/>
+      <circle cx="60" cy="58" r="8" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-width="2.4"/>
+      <circle cx="60" cy="58" r="3" fill="#f8fafc"/>
+      <line x1="60" y1="43" x2="60" y2="50" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="60" y1="66" x2="60" y2="73" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>"""
+    elif icon_key == "kuberstrike":
+        # Hexágono/nós de grafo de ataque Kubernetes azul
+        glyph = f"""
+      <polygon points="60,22 92,41 92,79 60,98 28,79 28,41" fill="{color}" fill-opacity="0.09" stroke="{color}" stroke-width="2.6" stroke-linejoin="round"/>
+      <line x1="60" y1="22" x2="60" y2="52" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
+      <line x1="92" y1="79" x2="67" y2="64" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
+      <line x1="28" y1="79" x2="53" y2="64" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
+      <path d="M63 40 L48 62 H60 L57 80 L72 58 H60 Z" fill="#f8fafc"/>
+      <circle cx="60" cy="22" r="4" fill="{color}"/>
+      <circle cx="92" cy="79" r="4" fill="{color}"/>
+      <circle cx="28" cy="79" r="4" fill="{color}"/>"""
+    elif icon_key == "cloudguard":
+        # Nuvem arquitetônica + cadeado IAM âmbar
+        glyph = f"""
+      <path d="M36 74 H84 C91 74 96 68 96 61 C96 55 91 50 85 49 C83 37 73 29 61 29 C50 29 41 36 39 46 C31 47 25 53 25 61 C25 68 30 74 36 74 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/>
+      <rect x="47" y="59" width="26" height="22" rx="5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.6"/>
+      <path d="M53 59 V53 C53 49 56 46 60 46 C64 46 67 49 67 53 V59" fill="none" stroke="{color}" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="60" cy="69" r="2.8" fill="{color}"/>
+      <line x1="60" y1="71" x2="60" y2="75" stroke="{color}" stroke-width="2.4" stroke-linecap="round"/>"""
+    elif icon_key == "webaudit":
+        # Janela HTTP + lupa de auditoria esmeralda
+        glyph = f"""
+      <rect x="22" y="28" width="64" height="50" rx="8" fill="{color}" fill-opacity="0.08" stroke="{color}" stroke-width="2.5"/>
+      <line x1="22" y1="41" x2="86" y2="41" stroke="{color}" stroke-width="2" stroke-opacity="0.5"/>
+      <circle cx="32" cy="34.5" r="2.2" fill="{color}"/>
+      <circle cx="40" cy="34.5" r="2.2" fill="{color}" fill-opacity="0.5"/>
+      <circle cx="48" cy="34.5" r="2.2" fill="{color}" fill-opacity="0.3"/>
+      <line x1="32" y1="53" x2="54" y2="53" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="32" y1="63" x2="48" y2="63" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="72" cy="70" r="17" fill="#0d1117" stroke="#f8fafc" stroke-width="3"/>
+      <path d="M65 70 L70 75 L79 65" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="84" y1="82" x2="96" y2="94" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>"""
+    else:  # reporter
+        # Dossiê executivo + barras de severidade violeta
+        glyph = f"""
+      <path d="M34 22 H72 L88 38 V96 C88 98 86 100 84 100 H34 C32 100 30 98 30 96 V26 C30 24 32 22 34 22 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M72 22 V38 H88" fill="none" stroke="{color}" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="42" y1="46" x2="64" y2="46" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="42" y="68" width="8" height="18" rx="2" fill="{ACCENT}"/>
+      <rect x="55" y="60" width="8" height="26" rx="2" fill="{color}"/>
+      <rect x="68" y="53" width="8" height="33" rx="2" fill="#f8fafc"/>"""
+
+    return f"""    <radialGradient id="{gid}" cx="50%" cy="22%" r="78%">
+      <stop offset="0%" stop-color="{color}" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="{bg_dark}" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="1"/>
+    </radialGradient>
+    <symbol id="{sym_id}" viewBox="0 0 120 120">
+      <rect x="1" y="1" width="118" height="118" rx="22" fill="url(#{gid})" stroke="{color}" stroke-opacity="0.45" stroke-width="1.6"/>
+      <rect x="7" y="7" width="106" height="106" rx="17" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>{glyph}
+    </symbol>"""
+
+
+def build_hero(showcase_items: list[tuple[str, str, str, str]]) -> None:
+    """Banner editorial escuro com foto na neve + carrossel SMIL Cover-Flow com ícones vetoriais puros."""
     snow_uri = img_data_uri(TOOLS / "hero-bg.jpg", "image/jpeg")
 
-    n = len(showcase_items)  # 6 projetos
-    # Cada símbolo reutilizável dos 6 ícones HD 384x384
-    symbols = []
-    for idx, (icon_key, short_label, color) in enumerate(showcase_items):
-        uri = img_data_uri(ICONS / f"{icon_key}.jpg", "image/jpeg")
-        symbols.append(
-            f'    <symbol id="cover-{idx}" viewBox="0 0 120 120">\n'
-            f'      <image href="{uri}" x="0" y="0" width="120" height="120" clip-path="url(#coverClip)" preserveAspectRatio="xMidYMid slice"/>\n'
-            f'      <rect x="1" y="1" width="118" height="118" rx="12" fill="none" stroke="{color}" stroke-opacity="0.55" stroke-width="1.6"/>\n'
-            f'    </symbol>'
-        )
+    n = len(showcase_items)
+    symbols = [
+        vector_icon_symbol(icon_key, color, bg_dark, f"cover-{idx}")
+        for idx, (icon_key, _, color, bg_dark) in enumerate(showcase_items)
+    ]
 
-    # Palco do carrossel Cover-Flow integrado na base do banner (largura 700px centrada em x=398, y=318)
-    # 12 slots de pista contínua (2 voltas de 6 itens) para loop 100% sem costura (dur=24s)
     stage_x = 48
     stage_w = 700
-    center_x = stage_x + stage_w / 2.0  # 398
+    center_x = stage_x + stage_w / 2.0
     center_y = 314.0
     step_x = 128.0
     dur = "24s"
-
-    # Keyframes de 0 a n (n+1 pontos: 0, 1/6, 2/6, ..., 1)
-    # Posição relativa de um item j no passo k: pos = (j - k)
-    # Quando pos == 0: centro (scale 1.08, y=center_y, shade=0.0, label opacity=1)
-    # Quando |pos| == 1: vizinho (scale 0.84, y=center_y+6, shade=0.38, label opacity=0.55)
-    # Quando |pos| == 2: borda (scale 0.68, y=center_y+12, shade=0.68, label opacity=0.0)
-    # Quando |pos| >= 3: fora do palco (scale 0.60, shade=0.88, label opacity=0.0)
     key_times = ";".join(f"{k / n:.4f}" for k in range(n + 1))
 
     carousel_items = []
     for slot in range(-3, n + 4):
         cover_idx = slot % n
-        _, label, color = showcase_items[cover_idx]
+        _, label, color, _ = showcase_items[cover_idx]
 
-        tx_vals = []
-        sc_vals = []
-        sh_vals = []
-        lb_vals = []
-        op_vals = []
+        tx_vals, sc_vals, sh_vals, lb_vals, op_vals = [], [], [], [], []
         for k in range(n + 1):
             rel = slot - k
             x = center_x + rel * step_x
             if rel == 0:
                 y, sc, sh, lb, op = center_y - 4, 1.08, 0.00, 1.0, 1.0
             elif abs(rel) == 1:
-                y, sc, sh, lb, op = center_y + 4, 0.84, 0.36, 0.55, 1.0
+                y, sc, sh, lb, op = center_y + 4, 0.84, 0.34, 0.55, 1.0
             elif abs(rel) == 2:
-                y, sc, sh, lb, op = center_y + 10, 0.68, 0.64, 0.0, 0.92
+                y, sc, sh, lb, op = center_y + 10, 0.68, 0.62, 0.0, 0.92
             elif abs(rel) == 3:
                 y, sc, sh, lb, op = center_y + 14, 0.60, 0.82, 0.0, 0.0
             else:
@@ -142,7 +199,7 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
             f'      <g transform="scale({sc_vals[0]})">\n'
             f'        <animateTransform attributeName="transform" type="scale" values="{";".join(sc_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
             f'        <use href="#cover-{cover_idx}" x="-50" y="-50" width="100" height="100"/>\n'
-            f'        <rect x="-50" y="-50" width="100" height="100" rx="10" fill="#080a0f" opacity="{sh_vals[0]}">\n'
+            f'        <rect x="-50" y="-50" width="100" height="100" rx="18" fill="#080a0f" opacity="{sh_vals[0]}">\n'
             f'          <animate attributeName="opacity" values="{";".join(sh_vals)}" keyTimes="{key_times}" dur="{dur}" repeatCount="indefinite"/>\n'
             f'        </rect>\n'
             f'        <text x="0" y="68" text-anchor="middle" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{color}" opacity="{lb_vals[0]}">{escape(label)}\n'
@@ -157,9 +214,6 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
   <defs>
     <clipPath id="heroFrame">
       <rect x="0.5" y="0.5" width="1199" height="425" rx="18"/>
-    </clipPath>
-    <clipPath id="coverClip" clipPathUnits="objectBoundingBox">
-      <rect width="1" height="1" rx="0.10"/>
     </clipPath>
     <clipPath id="carouselStage">
       <rect x="{stage_x}" y="242" width="{stage_w}" height="172" rx="12"/>
@@ -189,8 +243,8 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
       <stop offset="100%" stop-color="#0b0e14" stop-opacity="1"/>
     </linearGradient>
     <radialGradient id="stageSpotlight" cx="50%" cy="46%" r="48%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
-      <stop offset="50%" stop-color="{ACCENT}" stop-opacity="0.04"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+      <stop offset="50%" stop-color="{ACCENT}" stop-opacity="0.035"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="crimsonAccent" cx="84%" cy="18%" r="48%">
@@ -210,10 +264,9 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
   <g clip-path="url(#heroFrame)">
     <rect x="0" y="0" width="1200" height="426" fill="url(#baseBg)"/>
 
-    <!-- Foto do usuário encapuzado na neve integrada no fundo direito -->
+    <!-- Foto do usuário encapuzado na neve -->
     <image href="{snow_uri}" x="520" y="0" width="680" height="426" preserveAspectRatio="xMidYMid slice" opacity="0.74"/>
 
-    <!-- Degradês editoriais -->
     <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeX)"/>
     <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeY)"/>
     <rect x="0" y="0" width="1200" height="426" fill="url(#fineGrid)"/>
@@ -227,7 +280,7 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
     <circle cx="946" cy="41" r="3.5" fill="{ACCENT}"/>
     <text x="958" y="45.5" font-family="{MONO}" font-size="11.2" font-weight="700" fill="#fda4af" letter-spacing="0.7">SÃO PAULO · OFFENSIVE SEC</text>
 
-    <!-- Headline principal -->
+    <!-- Headline -->
     <text x="48" y="108" font-family="{SANS}" font-size="39" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">Segurança Ofensiva, AppSec</text>
     <text x="48" y="152" font-family="{SANS}" font-size="39" font-weight="800" fill="#f8fafc" letter-spacing="-1.0">e Auditoria em <tspan fill="{ACCENT_SOFT}">Cloud &amp; IA.</tspan></text>
 
@@ -238,14 +291,13 @@ def build_hero(showcase_items: list[tuple[str, str, str]]) -> None:
     <!-- Label do carrossel -->
     <text x="48" y="236" font-family="{MONO}" font-size="10.8" font-weight="700" fill="#64748b" letter-spacing="1.4">TOOLKIT EM ROTAÇÃO // 6 PROJETOS EM PYTHON</text>
 
-    <!-- Palco Cover-Flow animado (estilo arkk200 record-rotate) -->
+    <!-- Carrossel Cover-Flow animado com ícones vetoriais puros -->
     <g clip-path="url(#carouselStage)">
       <rect x="{stage_x}" y="242" width="{stage_w}" height="172" fill="url(#stageSpotlight)"/>
 {chr(10).join(carousel_items)}
       <rect x="{stage_x}" y="242" width="{stage_w}" height="172" fill="url(#stageSideFade)"/>
     </g>
 
-    <!-- Rodapé direito sobre a foto -->
     <text x="1152" y="394" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="600" fill="#cbd5e1" opacity="0.85">DEFESA CIBERNÉTICA · CIÊNCIA DA COMPUTAÇÃO</text>
   </g>
 
@@ -308,13 +360,14 @@ def build_project_card(
     icon_key: str,
     tag: str,
     tag_color: str,
+    bg_dark: str,
     title: str,
     desc: str,
     chips: list[str],
     meta: str,
 ) -> None:
-    """Card editorial 388x228 com ícone cartoon embutido em squircle 64x64."""
-    icon_uri = img_data_uri(ICONS / f"{icon_key}.jpg", "image/jpeg")
+    """Card editorial 388x228 com ícone vetorial puro 64x64 perfeitamente casado com a cor do projeto."""
+    sym_def = vector_icon_symbol(icon_key, tag_color, bg_dark, "cardIcon")
     lines = wrap_text(desc, 41)[:3]
     desc_svg = "\n".join(
         f'  <text x="24" y="{118 + i * 20}" font-family="{SANS}" font-size="13.2" font-weight="400" fill="{t["muted"]}">{escape(line)}</text>'
@@ -335,17 +388,15 @@ def build_project_card(
     svg = f"""
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 228" width="388" height="228" role="img" aria-label="{escape(title)}">
   <defs>
-    <clipPath id="icClip"><rect x="24" y="22" width="64" height="64" rx="14"/></clipPath>
+{sym_def}
   </defs>
 
   <rect x="0.5" y="0.5" width="387" height="227" rx="14" fill="{t['card']}" stroke="{t['border']}" stroke-width="1"/>
   <rect x="1" y="1" width="386" height="3.5" rx="2" fill="{tag_color}" opacity="0.9"/>
 
-  <!-- Ícone cartoon em squircle -->
-  <rect x="23" y="21" width="66" height="66" rx="15" fill="#0d1117" stroke="{tag_color}" stroke-opacity="0.55" stroke-width="1.2"/>
-  <image href="{icon_uri}" x="24" y="22" width="64" height="64" clip-path="url(#icClip)" preserveAspectRatio="xMidYMid slice"/>
+  <!-- Ícone vetorial puro -->
+  <use href="#cardIcon" x="24" y="22" width="64" height="64"/>
 
-  <!-- Cabeçalho ao lado do ícone -->
   <circle cx="106" cy="36" r="3.2" fill="{tag_color}"/>
   <text x="116" y="40" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{tag_color}" letter-spacing="0.8">{escape(tag)}</text>
   <text x="364" y="40" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="500" fill="{t['subtle']}">{escape(meta)}</text>
@@ -440,12 +491,12 @@ def build_cta() -> None:
 
 def main() -> None:
     showcase = [
-        ("redteam", "redteam", ACCENT_SOFT),
-        ("aegis", "aegis-llm", EMERALD),
-        ("kuberstrike", "kuberstrike", BLUE),
-        ("cloudguard", "cloudguard", AMBER),
-        ("webaudit", "web-audit", EMERALD),
-        ("reporter", "reporter", VIOLET),
+        ("redteam", "redteam", ACCENT_SOFT, "#1b1016"),
+        ("aegis", "aegis-llm", EMERALD, "#0d1a16"),
+        ("kuberstrike", "kuberstrike", BLUE, "#0e1722"),
+        ("cloudguard", "cloudguard", AMBER, "#1c160d"),
+        ("webaudit", "web-audit", EMERALD, "#0d1a18"),
+        ("reporter", "reporter", VIOLET, "#171222"),
     ]
     build_hero(showcase)
     build_cta()
@@ -456,22 +507,22 @@ def main() -> None:
     build_section_header(DARK, "s03.svg", "03", "Stack & Metodologias", "Ferramentas e frameworks utilizados no dia a dia")
 
     projects = [
-        ("p-redteam.svg", "redteam", "EXPLOIT & POC", ACCENT_SOFT, "redteam-adversary-labs",
+        ("p-redteam.svg", "redteam", "EXPLOIT & POC", ACCENT_SOFT, "#1b1016", "redteam-adversary-labs",
          "Labs offline com alvos vulneráveis, exploits Python (JWT kid SQLi, SSRF IMDSv1, RAG) e patch validado.",
          ["Python", "PoCs", "OWASP"], "v1.0.0"),
-        ("p-aegis.svg", "aegis", "AI SECURITY", EMERALD, "aegis-llm",
+        ("p-aegis.svg", "aegis", "AI SECURITY", EMERALD, "#0d1a16", "aegis-llm",
          "Proxy reverso para OpenAI/Ollama com DLP (CPF/CNPJ, AWS Keys, JWT), Prompt Injection e Tool Guard.",
          ["FastAPI", "DLP", "LLM Sec"], "v1.0.1"),
-        ("p-kuberstrike.svg", "kuberstrike", "KUBERNETES", BLUE, "kuberstrike",
+        ("p-kuberstrike.svg", "kuberstrike", "KUBERNETES", BLUE, "#0e1722", "kuberstrike",
          "Mapeamento de caminhos de ataque e movimentação lateral em K8s (live ou GitOps) com grafo HTML e SARIF.",
          ["NetworkX", "RBAC", "SARIF"], "v1.0.1"),
-        ("p-cloudguard.svg", "cloudguard", "AWS IAM", AMBER, "cloudguard-iam",
+        ("p-cloudguard.svg", "cloudguard", "AWS IAM", AMBER, "#1c160d", "cloudguard-iam",
          "Auditor de escalação de privilégio (19 vetores) e blast radius em AWS IAM via conta live ou Terraform.",
          ["boto3", "IAM", "Terraform"], "v1.0.1"),
-        ("p-webaudit.svg", "webaudit", "WEB & API", EMERALD, "web-audit",
+        ("p-webaudit.svg", "webaudit", "WEB & API", EMERALD, "#0d1a18", "web-audit",
          "Auditor não-invasivo de postura HTTP/TLS (headers, cookies, CORS, stack e superfície) com nota A+ a F.",
          ["HTTP/TLS", "CORS", "CLI"], "v1.0.1"),
-        ("p-reporter.svg", "reporter", "REPORTING", VIOLET, "pentest-reporter",
+        ("p-reporter.svg", "reporter", "REPORTING", VIOLET, "#171222", "pentest-reporter",
          "Motor de relatórios HTML autocontidos (dark/light) com reteste, matriz de segmentação e roadmap.",
          ["Jinja2", "YAML", "CVSS"], "v2.0.1"),
     ]
@@ -491,7 +542,7 @@ def main() -> None:
         build_focus_card(DARK, *f)
     build_stack_card(DARK)
 
-    print("Banner com foto na neve + 6 ícones cartoon gerados e validados com sucesso!")
+    print("SVGs vetoriais puros gerados e validados com sucesso!")
 
 
 if __name__ == "__main__":
