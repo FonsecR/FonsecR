@@ -72,79 +72,15 @@ def wrap_text(text: str, max_chars: int) -> list[str]:
 
 
 def vector_icon_symbol(icon_key: str, color: str, bg_dark: str, sym_id: str) -> str:
-    """Desenha um ícone vetorial puro 120x120 estilo Linear/Vercel/Raycast perfeitamente casado com a paleta."""
-    gid = f"g-{sym_id}"
-
-    if icon_key == "redteam":
-        # Retículo tático + chave/exploit geométrica carmesim
-        glyph = f"""
-      <circle cx="60" cy="60" r="30" fill="none" stroke="{color}" stroke-width="2.4" stroke-opacity="0.35" stroke-dasharray="6 5"/>
-      <line x1="60" y1="20" x2="60" y2="33" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="60" y1="87" x2="60" y2="100" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="20" y1="60" x2="33" y2="60" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
-      <line x1="87" y1="60" x2="100" y2="60" stroke="{color}" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M44 48 L56 60 L44 72" fill="none" stroke="#f8fafc" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="62" y1="72" x2="78" y2="72" stroke="{color}" stroke-width="4.2" stroke-linecap="round"/>
-      <circle cx="76" cy="48" r="4" fill="{color}"/>"""
-    elif icon_key == "aegis":
-        # Escudo minimalista duplo + núcleo de inspeção LLM esmeralda
-        glyph = f"""
-      <path d="M60 22 L90 34 V58 C90 77 77 91 60 98 C43 91 30 77 30 58 V34 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/>
-      <path d="M60 32 L80 40 V57 C80 70 71 80 60 86 C49 80 40 70 40 57 V40 Z" fill="none" stroke="#f8fafc" stroke-width="2.2" stroke-opacity="0.85" stroke-linejoin="round"/>
-      <circle cx="60" cy="58" r="8" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-width="2.4"/>
-      <circle cx="60" cy="58" r="3" fill="#f8fafc"/>
-      <line x1="60" y1="43" x2="60" y2="50" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="60" y1="66" x2="60" y2="73" stroke="{color}" stroke-width="2.2" stroke-linecap="round"/>"""
-    elif icon_key == "kuberstrike":
-        # Hexágono/nós de grafo de ataque Kubernetes azul
-        glyph = f"""
-      <polygon points="60,22 92,41 92,79 60,98 28,79 28,41" fill="{color}" fill-opacity="0.09" stroke="{color}" stroke-width="2.6" stroke-linejoin="round"/>
-      <line x1="60" y1="22" x2="60" y2="52" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
-      <line x1="92" y1="79" x2="67" y2="64" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
-      <line x1="28" y1="79" x2="53" y2="64" stroke="{color}" stroke-width="2" stroke-opacity="0.55"/>
-      <path d="M63 40 L48 62 H60 L57 80 L72 58 H60 Z" fill="#f8fafc"/>
-      <circle cx="60" cy="22" r="4" fill="{color}"/>
-      <circle cx="92" cy="79" r="4" fill="{color}"/>
-      <circle cx="28" cy="79" r="4" fill="{color}"/>"""
-    elif icon_key == "cloudguard":
-        # Nuvem arquitetônica + cadeado IAM âmbar
-        glyph = f"""
-      <path d="M36 74 H84 C91 74 96 68 96 61 C96 55 91 50 85 49 C83 37 73 29 61 29 C50 29 41 36 39 46 C31 47 25 53 25 61 C25 68 30 74 36 74 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.8" stroke-linejoin="round"/>
-      <rect x="47" y="59" width="26" height="22" rx="5" fill="#0d1117" stroke="#f8fafc" stroke-width="2.6"/>
-      <path d="M53 59 V53 C53 49 56 46 60 46 C64 46 67 49 67 53 V59" fill="none" stroke="{color}" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="60" cy="69" r="2.8" fill="{color}"/>
-      <line x1="60" y1="71" x2="60" y2="75" stroke="{color}" stroke-width="2.4" stroke-linecap="round"/>"""
-    elif icon_key == "webaudit":
-        # Janela HTTP + lupa de auditoria esmeralda
-        glyph = f"""
-      <rect x="22" y="28" width="64" height="50" rx="8" fill="{color}" fill-opacity="0.08" stroke="{color}" stroke-width="2.5"/>
-      <line x1="22" y1="41" x2="86" y2="41" stroke="{color}" stroke-width="2" stroke-opacity="0.5"/>
-      <circle cx="32" cy="34.5" r="2.2" fill="{color}"/>
-      <circle cx="40" cy="34.5" r="2.2" fill="{color}" fill-opacity="0.5"/>
-      <circle cx="48" cy="34.5" r="2.2" fill="{color}" fill-opacity="0.3"/>
-      <line x1="32" y1="53" x2="54" y2="53" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
-      <line x1="32" y1="63" x2="48" y2="63" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
-      <circle cx="72" cy="70" r="17" fill="#0d1117" stroke="#f8fafc" stroke-width="3"/>
-      <path d="M65 70 L70 75 L79 65" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="84" y1="82" x2="96" y2="94" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>"""
-    else:  # reporter
-        # Dossiê executivo + barras de severidade violeta
-        glyph = f"""
-      <path d="M34 22 H72 L88 38 V96 C88 98 86 100 84 100 H34 C32 100 30 98 30 96 V26 C30 24 32 22 34 22 Z" fill="{color}" fill-opacity="0.10" stroke="{color}" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M72 22 V38 H88" fill="none" stroke="{color}" stroke-width="2.4" stroke-linejoin="round"/>
-      <line x1="42" y1="46" x2="64" y2="46" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/>
-      <rect x="42" y="68" width="8" height="18" rx="2" fill="{ACCENT}"/>
-      <rect x="55" y="60" width="8" height="26" rx="2" fill="{color}"/>
-      <rect x="68" y="53" width="8" height="33" rx="2" fill="#f8fafc"/>"""
-
-    return f"""    <radialGradient id="{gid}" cx="50%" cy="22%" r="78%">
-      <stop offset="0%" stop-color="{color}" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="{bg_dark}" stop-opacity="0.96"/>
-      <stop offset="100%" stop-color="#0b0e14" stop-opacity="1"/>
-    </radialGradient>
+    """Embute o ícone cyber-noir HD (384x384) em um símbolo 120x120 com borda colorida casada ao projeto."""
+    uri = img_data_uri(TOOLS / "icons" / f"{icon_key}.jpg", "image/jpeg")
+    cid = f"clip-{sym_id}"
+    return f"""    <clipPath id="{cid}">
+      <rect x="2" y="2" width="116" height="116" rx="20"/>
+    </clipPath>
     <symbol id="{sym_id}" viewBox="0 0 120 120">
-      <rect x="1" y="1" width="118" height="118" rx="22" fill="url(#{gid})" stroke="{color}" stroke-opacity="0.45" stroke-width="1.6"/>
-      <rect x="7" y="7" width="106" height="106" rx="17" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>{glyph}
+      <image href="{uri}" x="2" y="2" width="116" height="116" clip-path="url(#{cid})" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="1.5" y="1.5" width="117" height="117" rx="20.5" fill="none" stroke="{color}" stroke-opacity="0.65" stroke-width="1.8"/>
     </symbol>"""
 
 
