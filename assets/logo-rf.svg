@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0d1119"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </radialGradient>
+    <pattern id="scan" width="4" height="5" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="4" y2="0" stroke="#ffffff" stroke-opacity="0.032" stroke-width="1"/>
+    </pattern>
+    <!-- Monograma ЯF: R espelhado bem legível (bojo mais largo + perna diagonal marcada) encostado no F -->
+    <g id="monogram">
+      <!-- Я (R espelhado) -->
+      <path d="M 248 134 H 164 C 126 134 106 156 106 196 C 106 232 124 254 156 260 L 104 378 H 152 L 200 264 H 210 V 378 H 248 Z M 210 172 V 226 H 168 C 152 226 144 216 144 199 C 144 182 152 172 168 172 Z" fill-rule="evenodd"/>
+      <!-- F -->
+      <path d="M 268 134 H 396 V 172 H 308 V 232 H 374 V 270 H 308 V 378 H 268 Z"/>
+    </g>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#scan)"/>
+
+  <!-- Aberração cromática glitch (ciano esquerda + carmesim direita) -->
+  <use href="#monogram" x="-6" y="-2" fill="#38bdf8" opacity="0.72"/>
+  <use href="#monogram" x="6" y="2" fill="#e11d48" opacity="0.78"/>
+  <!-- Monograma principal branco nítido -->
+  <use href="#monogram" x="0" y="0" fill="#f8fafc"/>
+</svg>
+
