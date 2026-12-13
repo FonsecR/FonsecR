@@ -1,4 +1,4 @@
-<a href="https://www.linkedin.com/in/renatofonseca1"><img src="assets/hero.svg?v=8" width="100%" alt="Renato Fonseca — Segurança Ofensiva, AppSec e Auditoria em Cloud e IA"></a>
+<a href="https://www.linkedin.com/in/renatofonseca1"><img src="assets/hero.svg?v=9" width="100%" alt="Renato Fonseca — Segurança Ofensiva, AppSec e Auditoria em Cloud e IA"></a>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/renatofonseca1"><img src="assets/dark/l-linkedin.svg?v=8" height="36" alt="LinkedIn"></a>&nbsp;

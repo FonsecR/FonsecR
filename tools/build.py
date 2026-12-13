@@ -161,14 +161,18 @@ def build_hero(showcase_items: list[tuple[str, str, str, str]]) -> None:
     </linearGradient>
     <linearGradient id="photoFadeX" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0b0e14" stop-opacity="1"/>
-      <stop offset="48%" stop-color="#0b0e14" stop-opacity="0.96"/>
-      <stop offset="70%" stop-color="#0b0e14" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.16"/>
+      <stop offset="40%" stop-color="#0b0e14" stop-opacity="1"/>
+      <stop offset="52%" stop-color="#0b0e14" stop-opacity="0.92"/>
+      <stop offset="64%" stop-color="#0b0e14" stop-opacity="0.65"/>
+      <stop offset="76%" stop-color="#0b0e14" stop-opacity="0.32"/>
+      <stop offset="88%" stop-color="#0b0e14" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.35"/>
     </linearGradient>
     <linearGradient id="photoFadeY" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.32"/>
-      <stop offset="55%" stop-color="#0b0e14" stop-opacity="0.06"/>
-      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#0b0e14" stop-opacity="0.45"/>
+      <stop offset="22%" stop-color="#0b0e14" stop-opacity="0.08"/>
+      <stop offset="68%" stop-color="#0b0e14" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0b0e14" stop-opacity="0.94"/>
     </linearGradient>
     <linearGradient id="stageSideFade" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#0b0e14" stop-opacity="1"/>
@@ -200,8 +204,8 @@ def build_hero(showcase_items: list[tuple[str, str, str, str]]) -> None:
   <g clip-path="url(#heroFrame)">
     <rect x="0" y="0" width="1200" height="426" fill="url(#baseBg)"/>
 
-    <!-- Foto do usuário encapuzado na neve -->
-    <image href="{snow_uri}" x="520" y="0" width="680" height="426" preserveAspectRatio="xMidYMid slice" opacity="0.74"/>
+    <!-- Foto do usuário encapuzado na neve com fade orgânico contínuo -->
+    <image href="{snow_uri}" x="480" y="0" width="720" height="426" preserveAspectRatio="xMidYMid slice" opacity="0.82"/>
 
     <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeX)"/>
     <rect x="0" y="0" width="1200" height="426" fill="url(#photoFadeY)"/>
